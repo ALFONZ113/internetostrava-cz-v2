@@ -1,5 +1,11 @@
 # SEO a GEO plán pro InternetOstrava.cz
 
+## Pracovní cyklus 2026-12-02 — přesnost reportu indexace
+
+Podklad: `data/gsc/2026-11-27.json` pro `sc-domain:internetostrava.cz`, období 2026-10-31 až 2026-11-27. Přesný dotaz `internet ostrava` měl 98 zobrazení, 2 kliky a pozici 16,44; odlišný dotaz `poda internet ostrava` 34 zobrazení, 1 klik a pozici 7,56. Tyto údaje nejsou celkovou průměrnou pozicí webu.
+
+Upraven generátor reportu: výsledek URL Inspection rozlišuje 38 zkontrolovaných URL s verdiktem PASS od 39 URL v sitemapě a výslovně jmenuje nezkontrolovanou `/ochrana-udaju/`. Původní věta, že jsou zaindexovány všechny URL ze sitemapy, nebyla podložená. `/internet-muglinov/` má v tomto snapshotu PASS a poslední procházení 2026-11-18; samotná časová návaznost na žádost o indexaci z 18. 11. nedokazuje příčinu. Veřejný obsah webu se neměnil. Další obsahové úpravy po redesignu lokalit z 7. 11. odkládáme, dokud nebude delší období po jeho procházení Googlem.
+
 ## Implementovano 2026-11-07 (4) - Lokalita v3 na vsech 18 lokalitach
 
 - Sablona Lokalita v3 rozsirena na zbylych 16 lokalitnich stranek (schvaleno majitelem). Generuje se vse z `data/lokality.json` pres `scripts/build-lokality.mjs`.
