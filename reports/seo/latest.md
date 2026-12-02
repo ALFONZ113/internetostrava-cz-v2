@@ -1,4 +1,4 @@
-# SEO report 2026-11-30
+# SEO report 2026-12-02
 
 Vygenerovano automaticky (`npm run seo:report`). Cisla z Google Search Console, technicke nalezy z `npm run seo:audit`.
 
@@ -66,7 +66,8 @@ potrebuji hlubsi a konkretnejsi obsah a interni odkazy.
 
 ### 2.3 Stav indexace
 
-Vsech 38 URL ze sitemapy je zaindexovanych.
+Vsech 38 zkontrolovanych URL ma verdikt PASS (39 URL v sitemape).
+Nezkontrolovane URL: `/ochrana-udaju/`.
 
 ## 3. Technicky stav webu
 

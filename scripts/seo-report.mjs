@@ -257,11 +257,17 @@ if (gsc) {
 
   // Indexace - primo odpovida na otevrenou otazku z docs/SEO-PLAN.md.
   const notIndexed = (gsc.inspection || []).filter((row) => row.verdict !== "PASS");
+  const sitemapUrls = [...readFileSync(join(root, "sitemap.xml"), "utf8").matchAll(/<loc>([^<]*)<\/loc>/g)]
+    .map(([, url]) => url);
+  const inspectedUrls = new Set((gsc.inspection || []).map((row) => row.url));
+  const uninspected = sitemapUrls.filter((url) => !inspectedUrls.has(url));
   push("### 2.3 Stav indexace");
   push();
   if (!gsc.inspection?.length) {
     push("URL Inspection nebyla spustena.");
   } else if (notIndexed.length) {
+    push(`Zkontrolovano ${gsc.inspection.length} z ${sitemapUrls.length} URL v sitemape.`);
+    push();
     push("| URL | Verdikt | Stav |");
     push("|---|---|---|");
     for (const row of notIndexed) push(`| ${routeOf(row.url)} | ${row.verdict} | ${row.coverageState} |`);
@@ -270,8 +276,9 @@ if (gsc) {
       text: `Vyresit indexaci ${notIndexed.length} URL bez verdiktu PASS (viz sekce 2.3) - dokud nejsou v indexu, obsah na nich nema efekt.`
     });
   } else {
-    push(`Vsech ${gsc.inspection.length} URL ze sitemapy je zaindexovanych.`);
+    push(`Vsech ${gsc.inspection.length} zkontrolovanych URL ma verdikt PASS (${sitemapUrls.length} URL v sitemape).`);
   }
+  if (gsc.inspection?.length && uninspected.length) push(`Nezkontrolovane URL: ${uninspected.map((url) => `\`${routeOf(url)}\``).join(", ")}.`);
   push();
 } else {
   push(gscError
