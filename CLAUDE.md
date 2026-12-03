@@ -38,3 +38,7 @@ Při jakékoli úpravě stránky nejdřív urči, do které zóny patří. Po ú
 - SEO audit: `npm run seo:audit` (scripts/seo-audit.mjs) — zónová pojistka, délky v znacích, duplicity, tenký obsah, JSON-LD, sirotci, cache token, chráněné ceny a kontakty. Chyba = nesmí se pushovat na main.
 - SEO automatizace (týdenní sběr dat + dvoutýdenní práce agenta): `docs/SEO-AUTOMATION.md`
 - SEO strategie a historie změn: docs/SEO-PLAN.md; nové stránky přidávat do sitemap.xml a llms.txt
+
+## HANDOFF (odovzdávanie práce)
+
+Po dokončení každej pracovnej dávky doplň **navrch** súboru `HANDOFF.md` nový záznam podľa jeho formátu (projekt, vykonaná úloha, nástroj, výsledok, odkaz, testovanie, nasadenie, zostávajúce problémy, ďalší krok, dátum). Pri začatí práce si najprv prečítaj posledné 3 záznamy. Žiadne heslá, tokeny ani údaje zákazníkov. HANDOFF číta aj Milankov koordinátor Hermes.

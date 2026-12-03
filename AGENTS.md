@@ -35,3 +35,7 @@ After website content, design, asset, or code changes are approved and `npm run 
 When CSS or assets change, update the affected page's cache-busting query string so Vercel/CDN and browser cache cannot keep showing the old design.
 
 Any new important image or video added to the desktop design must also have explicit tablet and mobile behavior. Do not hide key visual assets on smaller screens; adapt their size, crop, position, aspect ratio, overlay, and readable text treatment for desktop, tablet, and mobile.
+
+## HANDOFF (odovzdávanie práce)
+
+Po dokončení každej pracovnej dávky doplň **navrch** súboru `HANDOFF.md` nový záznam podľa jeho formátu (projekt, vykonaná úloha, nástroj, výsledok, odkaz, testovanie, nasadenie, zostávajúce problémy, ďalší krok, dátum). Pri začatí práce si najprv prečítaj posledné 3 záznamy. Žiadne heslá, tokeny ani údaje zákazníkov. HANDOFF číta aj Milankov koordinátor Hermes.
