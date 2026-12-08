@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T22:06:41.054Z",
+  "generatedAt": "2026-12-08T22:07:03.551Z",
   "pages": 41,
   "indexable": 39,
   "schemaBlocks": 38,
@@ -30,8 +30,8 @@
     "/lokality/": 924,
     "/ochrana-udaju/": 722,
     "/poda-dostupnost/": 1440,
-    "/poda-internet-ostrava/": 1438,
-    "/poda-karvina/": 1498,
+    "/poda-internet-ostrava/": 1518,
+    "/poda-karvina/": 1533,
     "/poda-kdy-nedava-smysl/": 836,
     "/poradna/caste-otazky-pred-zmenou-poskytovatele/": 503,
     "/poradna/dostupnost-optickeho-internetu-ostrava/": 595,
@@ -46,31 +46,6 @@
     "/poradna/vysoky-ping-pri-hrani/": 738,
     "/tarify/": 1216
   },
-  "errors": [
-    {
-      "severity": "error",
-      "check": "cena",
-      "page": "poda-internet-ostrava/index.html",
-      "message": "cena \"570 Kč\" neni v potvrzenem cenniku (300 Kč, 440 Kč, 560 Kč, 650 Kč, 790 Kč, 880 Kč, 90 Kč) - zmenu cen potvrzuje majitel"
-    },
-    {
-      "severity": "error",
-      "check": "cena",
-      "page": "poda-karvina/index.html",
-      "message": "cena \"570 Kč\" neni v potvrzenem cenniku (300 Kč, 440 Kč, 560 Kč, 650 Kč, 790 Kč, 880 Kč, 90 Kč) - zmenu cen potvrzuje majitel"
-    },
-    {
-      "severity": "error",
-      "check": "cena",
-      "page": "poda-karvina/index.html",
-      "message": "cena \"570 Kč\" neni v potvrzenem cenniku (300 Kč, 440 Kč, 560 Kč, 650 Kč, 790 Kč, 880 Kč, 90 Kč) - zmenu cen potvrzuje majitel"
-    },
-    {
-      "severity": "error",
-      "check": "cena",
-      "page": "poda-karvina/index.html",
-      "message": "cena \"570 Kč\" neni v potvrzenem cenniku (300 Kč, 440 Kč, 560 Kč, 650 Kč, 790 Kč, 880 Kč, 90 Kč) - zmenu cen potvrzuje majitel"
-    }
-  ],
+  "errors": [],
   "warnings": []
 }

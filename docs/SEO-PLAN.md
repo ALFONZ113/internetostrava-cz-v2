@@ -1,5 +1,12 @@
 # SEO a GEO plán pro InternetOstrava.cz
 
+## Implementovano 2026-12-08 - Nove tarify PODA od 8. 12. 2026
+
+- Ads nazvy: Giga 2000 + TV (300 Kc prvnich 12 mesicu, pote 560), Giga 2000 + TV 10 programu (440, pote 650), Giga 5000 (790), Giga 5000 + TV 10 programu (880). PODA zona: 2Giga, 2Gb + TV Mych 10, 5Giga, 5Giga + TV Mych 10.
+- Title/meta: „az 5 Gb/s“, „od 300 Kc na prvni rok“. Lokality: meta „od 300 Kc/mes. prvni rok“; u 7 lokalit zkraceno „podle presne adresy“ → „podle adresy“ kvuli limitu 160 znaku.
+- /tarify/: FAQ „Proc je tarif s TV levnejsi…“ nahrazeno „Plati cena 300 Kc natrvalo?“, „2 Gb/s?“ → „5 Gb/s?“. Schema Offer na lokalitach ma 4 tarify vcetne ceny po akci v popisu.
+- 570 Kc presunuto do forbiddenPrices; 90 Kc (mesh) v potvrzenem ceniku.
+
 ## Pracovní cyklus 2026-12-02 — přesnost reportu indexace
 
 Podklad: `data/gsc/2026-11-27.json` pro `sc-domain:internetostrava.cz`, období 2026-10-31 až 2026-11-27. Přesný dotaz `internet ostrava` měl 98 zobrazení, 2 kliky a pozici 16,44; odlišný dotaz `poda internet ostrava` 34 zobrazení, 1 klik a pozici 7,56. Tyto údaje nejsou celkovou průměrnou pozicí webu.
