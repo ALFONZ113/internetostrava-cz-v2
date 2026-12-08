@@ -10,7 +10,7 @@ Majitel webu je obchodní zástupce PODA a.s. PODA mu **zakázala používat zna
 - `/` (index.html), `/tarify/`, `/dostupnost/`, `/kontakt/`, `/dekujeme/`, `/ochrana-udaju/`, `/lokality/`, `404.html`
 - `/lokality/` je rozcestník městských částí (odkazuje se z navigace obou zón), proto musí být PODA-neutrální — nav i patička jako homepage; odkazy na `/internet-*` stránky jsou v pořádku.
 - Patička: „Nezávislý poradenský web pro připojení v Ostravě a okolí."
-- Tarify zde mají neutrální názvy: Giga 1000 + TV, Giga 1000 + TV 10 programů, Giga 2000
+- Tarify zde mají neutrální názvy: Giga 2000 + TV, Giga 2000 + TV 10 programů, Giga 5000, Giga 5000 + TV 10 programů (PODA ekvivalenty: 2Giga, 2Gb + TV Mých 10, 5Giga, 5Giga + TV Mých 10)
 - Google Ads kampaně smí směřovat pouze sem.
 
 **PODA SEO zóna — značka PODA se používá cíleně** (organické dotazy „poda internet", „poda ostrava", „poda dostupnost", „poda karvina"):
@@ -26,7 +26,13 @@ Při jakékoli úpravě stránky nejdřív urči, do které zóny patří. Po ú
 
 - Kontakt: telefon 777 425 230 jednotně na celém webu (obě zóny); e-mail podle zóny — Ads/neutrální zóna: info@internetostrava.cz, PODA zóna: terc@obchod.poda.cz. Mobilní lišta v main.js přebírá telefon z tel: odkazu stránky.
 - Leady chodí na terc@obchod.poda.cz (api/leads.js, env LEAD_TO_EMAIL; fallback mailto v assets/main.js)
-- Ceny: 300 Kč (Giga 1000 + TV), 440 Kč (Giga 1000 + TV 10 programů), 570 Kč (Giga 2000)
+- Ceny (tarify PODA od 8. 12. 2026, vše 2 000/2 000 nebo 5 000/5 000 Mb/s):
+  - Giga 2000 + TV / 2Giga (TV Basic 85+ kanálů): **300 Kč prvních 12 měsíců, poté 560 Kč** – nikdy neuvádět 300 Kč jako trvalou cenu
+  - Giga 2000 + TV 10 programů / 2Gb + TV Mých 10: **440 Kč prvních 12 měsíců, poté 650 Kč**
+  - Giga 5000 / 5Giga: 790 Kč; Giga 5000 + TV 10 programů / 5Giga + TV Mých 10: 880 Kč
+  - u 2Giga tarifů po 12 měsících možnost změny tarifu; instalace zdarma; volitelně mesh router Wi-Fi 7 za 90 Kč/měs.
+  - 300M a 300M a TV Start majitel nenabízí – na web nedávat. Starý tarif za 570 Kč zanikl.
+  - Zatím nepotvrzeno (nedávat na web): délka smlouvy/závazku, počet stanic TV Mých 10 a TV Start, do kdy platí akce 300/440 Kč a HBO zdarma
 - Žádné nepodložené superlativy, procenta pokrytí, falešné recenze ani review schema (viz .agents/skills/build-internetostrava-site/references/publishing-rules.md)
 - Vždy komunikovat, že dostupnost a finální nabídka se ověřují podle přesné adresy
 

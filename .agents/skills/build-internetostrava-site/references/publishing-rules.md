@@ -9,9 +9,10 @@ Checked on 2026-06-02 from the owner's public websites and sitemap files:
   - phone: `+420 730 431 313`
   - email: `terc@obchod.poda.cz`
 - Public offer inputs currently used in this draft:
-  - `1 Giga + TV Basic`: `300 Kč / měsíc`
-  - `1 Giga + TV Mých 10`: `440 Kč / měsíc`
-  - `2 Giga`: `570 Kč / měsíc`
+  - (PODA tariffs valid from 8 Dec 2026; source of truth is CLAUDE.md)
+  - `2Giga` (TV Basic): `300 Kč / měsíc` for the first 12 months, then `560 Kč`
+  - `2Gb + TV Mých 10`: `440 Kč / měsíc` for the first 12 months, then `650 Kč`
+  - `5Giga`: `790 Kč / měsíc`; `5Giga + TV Mých 10`: `880 Kč / měsíc`
 - Public offer copy must always explain that availability and the final offer are verified for the exact address.
 
 ## Must be confirmed before launch

@@ -19,18 +19,26 @@ const CACHE = "r30";
 const PHONE = { tel: "tel:+420777425230", display: "777 425 230" };
 const EMAIL = "terc@obchod.poda.cz";
 
-/* Ceny a názvy tarifů v PODA zóně – shodné s /poda-internet-ostrava/. */
+/* Ceny a názvy tarifů v PODA zóně – shodné s /poda-internet-ostrava/.
+   Tarify PODA platné od 8. 12. 2026. `after` = cena po akčním období 12 měsíců. */
 const TARIFFS = [
-  { name: "1 Giga + TV Basic", price: 300, tag: "Oblíbená", featured: true, down: 1000, up: 1000,
-    sub: "Optický internet PODA a televize Basic.",
-    points: ["Televize Basic", "Optika vedená až do domu", "Nejnižší částka z nabídky"] },
-  { name: "1 Giga + TV Mých 10", price: 440, tag: "S výběrem stanic", down: 1000, up: 1000,
-    sub: "Televize Mých 10: 103 stanic a k tomu 10 prémiových podle vašeho výběru.",
-    points: ["103 + 10 prémiových stanic", "Pro domácnost, která televizi sleduje", "Optika vedená až do domu"] },
-  { name: "2 Giga internet", price: 570, tag: "Samostatný internet", down: 2000, up: 2000,
-    sub: "Dvojnásobná rychlost pro více zařízení a náročný provoz.",
-    points: ["Bez televize", "Home office, velké soubory, hraní", "Optika vedená až do domu"] },
+  { name: "2Giga", price: 300, after: 560, tag: "Oblíbená", featured: true, down: 2000, up: 2000,
+    sub: "Optický internet PODA a televize Basic s 85+ kanály.",
+    points: ["Televize Basic s 85+ kanály v ceně", "Po 12 měsících možnost změny tarifu", "Instalace zdarma"] },
+  { name: "2Gb + TV Mých 10", price: 440, after: 650, tag: "S výběrem stanic", down: 2000, up: 2000,
+    sub: "Televize Mých 10: televize a k tomu 10 stanic podle vašeho výběru.",
+    points: ["TV + vlastních 10 stanic", "Po 12 měsících možnost změny tarifu", "Instalace zdarma"] },
+  { name: "5Giga", price: 790, tag: "Nejvyšší rychlost", down: 5000, up: 5000,
+    sub: "Pro náročný provoz, velké soubory a hodně zařízení najednou.",
+    note: "s televizí jako 5Giga + TV Mých 10 za 880 Kč měsíčně",
+    points: ["Samostatný internet bez televize", "Home office, velké soubory, hraní", "Instalace zdarma"] },
 ];
+/* Tarif, který se nevejde do třech karet, ale patří do schema Offer. */
+const EXTRA_OFFERS = [
+  { name: "5Giga + TV Mých 10", price: 880, down: 5000, up: 5000 },
+];
+const MAX_SPEED = 5000;
+const priceNote = (t) => t.after ? `prvních 12 měsíců, poté ${t.after} Kč měsíčně` : (t.note || "");
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const strip = (s) => String(s).replace(/<[^>]*>/g, "");
@@ -70,9 +78,9 @@ function schema(p) {
       areaServed: { "@id": `${url}#place` },
       provider: { "@type": "Organization", name: "PODA a.s.", url: "https://www.poda.cz/" },
       broker: { "@type": "Organization", "@id": `${ORIGIN}/#organization`, name: "InternetOstrava.cz", url: `${ORIGIN}/` },
-      offers: TARIFFS.map((t) => ({
+      offers: [...TARIFFS, ...EXTRA_OFFERS].map((t) => ({
         "@type": "Offer", name: t.name, price: String(t.price), priceCurrency: "CZK",
-        description: `Měsíční cena. Optický internet ${fmt(t.down)}/${fmt(t.up)} Mb/s. Dostupnost se potvrzuje podle přesné adresy.`,
+        description: `Měsíční cena${t.after ? ` ${priceNote(t)}` : ""}. Optický internet ${fmt(t.down)}/${fmt(t.up)} Mb/s. Dostupnost se potvrzuje podle přesné adresy.`,
       })),
     },
     {
@@ -109,10 +117,11 @@ function page(p) {
             <h3>${esc(t.name)}</h3>
             <p class="v3-tc__sub">${esc(t.sub)}</p>
             <div class="v3-tc__pr"><b>${t.price}</b><span>Kč / měsíc</span></div>
-            ${bar("↓ Stahování", t.down, 2000)}
-            ${bar("↑ Odesílání", t.up, 2000)}
+            ${priceNote(t) ? `<p class="v3-tc__sub">${priceNote(t)}</p>
+            ` : ""}${bar("↓ Stahování", t.down, MAX_SPEED)}
+            ${bar("↑ Odesílání", t.up, MAX_SPEED)}
             <ul>${t.points.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
-            <a class="btn ${t.featured ? "btn-primary" : "btn-dark"}" href="#overeni" data-open-lead-modal data-lead-intent="order" data-tariff="${esc(t.name)}" data-tariff-price="${t.price} Kč / měsíc">Chci tento tarif</a>
+            <a class="btn ${t.featured ? "btn-primary" : "btn-dark"}" href="#overeni" data-open-lead-modal data-lead-intent="order" data-tariff="${esc(t.name)}" data-tariff-price="${t.price} Kč / měsíc${t.after ? `, poté ${t.after} Kč` : ""}">Chci tento tarif</a>
           </article>`).join("\n");
   const neighbours = p.neighbours.map((n) => `            <a class="loc-card" href="/${n.slug}/"><h3>${esc(n.name)}</h3><p>${esc(n.desc)}</p><b>Průvodce lokalitou →</b></a>`).join("\n");
   const faq = p.faq.map(([q, a], i) => `          <details${i === 0 ? " open" : ""}><summary>${q}<span aria-hidden="true"></span></summary><p>${a}</p></details>`).join("\n");
