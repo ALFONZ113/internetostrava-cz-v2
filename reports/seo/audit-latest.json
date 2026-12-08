@@ -1,31 +1,31 @@
 {
-  "generatedAt": "2026-12-08T22:04:53.749Z",
+  "generatedAt": "2026-12-08T22:06:41.054Z",
   "pages": 41,
   "indexable": 39,
   "schemaBlocks": 38,
   "adsZonePages": 19,
   "thinPages": [],
   "wordCounts": {
-    "/dostupnost/": 1040,
-    "/": 1020,
+    "/dostupnost/": 1085,
+    "/": 1069,
     "/internet-belsky-les/": 1142,
     "/internet-hrabuvka/": 1533,
     "/internet-hulvaky/": 1370,
     "/internet-marianske-hory/": 1447,
-    "/internet-michalkovice/": 1303,
-    "/internet-moravska-ostrava/": 1088,
-    "/internet-muglinov/": 1301,
-    "/internet-ostrava-dubina/": 1085,
-    "/internet-ostrava-jih/": 1087,
-    "/internet-ostrava-poruba/": 2049,
-    "/internet-ostrava-privoz/": 1109,
-    "/internet-ostrava-vitkovice/": 1673,
-    "/internet-pustkovec/": 1080,
-    "/internet-slezska-ostrava/": 1658,
-    "/internet-svinov/": 1310,
-    "/internet-trebovice/": 1287,
-    "/internet-vyskovice/": 1312,
-    "/internet-zabreh/": 1351,
+    "/internet-michalkovice/": 1344,
+    "/internet-moravska-ostrava/": 1129,
+    "/internet-muglinov/": 1342,
+    "/internet-ostrava-dubina/": 1126,
+    "/internet-ostrava-jih/": 1128,
+    "/internet-ostrava-poruba/": 2090,
+    "/internet-ostrava-privoz/": 1150,
+    "/internet-ostrava-vitkovice/": 1714,
+    "/internet-pustkovec/": 1121,
+    "/internet-slezska-ostrava/": 1699,
+    "/internet-svinov/": 1351,
+    "/internet-trebovice/": 1328,
+    "/internet-vyskovice/": 1353,
+    "/internet-zabreh/": 1392,
     "/kontakt/": 725,
     "/lokality/": 924,
     "/ochrana-udaju/": 722,
@@ -44,273 +44,9 @@
     "/poradna/problem-u-poskytovatele-nebo-doma/": 727,
     "/poradna/slaba-wifi-v-panelaku/": 734,
     "/poradna/vysoky-ping-pri-hrani/": 738,
-    "/tarify/": 1037
+    "/tarify/": 1216
   },
   "errors": [
-    {
-      "severity": "error",
-      "check": "cena",
-      "page": "index.html",
-      "message": "cena \"570 Kč\" neni v potvrzenem cenniku (300 Kč, 440 Kč, 560 Kč, 650 Kč, 790 Kč, 880 Kč, 90 Kč) - zmenu cen potvrzuje majitel"
-    },
-    {
-      "severity": "error",
-      "check": "cena",
-      "page": "index.html",
-      "message": "cena \"570 Kč\" neni v potvrzenem cenniku (300 Kč, 440 Kč, 560 Kč, 650 Kč, 790 Kč, 880 Kč, 90 Kč) - zmenu cen potvrzuje majitel"
-    },
-    {
-      "severity": "error",
-      "check": "cena",
-      "page": "internet-michalkovice/index.html",
-      "message": "cena \"570 Kč\" neni v potvrzenem cenniku (300 Kč, 440 Kč, 560 Kč, 650 Kč, 790 Kč, 880 Kč, 90 Kč) - zmenu cen potvrzuje majitel"
-    },
-    {
-      "severity": "error",
-      "check": "cena",
-      "page": "internet-michalkovice/index.html",
-      "message": "cena \"570 Kč\" neni v potvrzenem cenniku (300 Kč, 440 Kč, 560 Kč, 650 Kč, 790 Kč, 880 Kč, 90 Kč) - zmenu cen potvrzuje majitel"
-    },
-    {
-      "severity": "error",
-      "check": "cena",
-      "page": "internet-michalkovice/index.html",
-      "message": "cena \"570 Kč\" neni v potvrzenem cenniku (300 Kč, 440 Kč, 560 Kč, 650 Kč, 790 Kč, 880 Kč, 90 Kč) - zmenu cen potvrzuje majitel"
-    },
-    {
-      "severity": "error",
-      "check": "cena",
-      "page": "internet-moravska-ostrava/index.html",
-      "message": "cena \"570 Kč\" neni v potvrzenem cenniku (300 Kč, 440 Kč, 560 Kč, 650 Kč, 790 Kč, 880 Kč, 90 Kč) - zmenu cen potvrzuje majitel"
-    },
-    {
-      "severity": "error",
-      "check": "cena",
-      "page": "internet-moravska-ostrava/index.html",
-      "message": "cena \"570 Kč\" neni v potvrzenem cenniku (300 Kč, 440 Kč, 560 Kč, 650 Kč, 790 Kč, 880 Kč, 90 Kč) - zmenu cen potvrzuje majitel"
-    },
-    {
-      "severity": "error",
-      "check": "cena",
-      "page": "internet-moravska-ostrava/index.html",
-      "message": "cena \"570 Kč\" neni v potvrzenem cenniku (300 Kč, 440 Kč, 560 Kč, 650 Kč, 790 Kč, 880 Kč, 90 Kč) - zmenu cen potvrzuje majitel"
-    },
-    {
-      "severity": "error",
-      "check": "cena",
-      "page": "internet-muglinov/index.html",
-      "message": "cena \"570 Kč\" neni v potvrzenem cenniku (300 Kč, 440 Kč, 560 Kč, 650 Kč, 790 Kč, 880 Kč, 90 Kč) - zmenu cen potvrzuje majitel"
-    },
-    {
-      "severity": "error",
-      "check": "cena",
-      "page": "internet-muglinov/index.html",
-      "message": "cena \"570 Kč\" neni v potvrzenem cenniku (300 Kč, 440 Kč, 560 Kč, 650 Kč, 790 Kč, 880 Kč, 90 Kč) - zmenu cen potvrzuje majitel"
-    },
-    {
-      "severity": "error",
-      "check": "cena",
-      "page": "internet-muglinov/index.html",
-      "message": "cena \"570 Kč\" neni v potvrzenem cenniku (300 Kč, 440 Kč, 560 Kč, 650 Kč, 790 Kč, 880 Kč, 90 Kč) - zmenu cen potvrzuje majitel"
-    },
-    {
-      "severity": "error",
-      "check": "cena",
-      "page": "internet-ostrava-dubina/index.html",
-      "message": "cena \"570 Kč\" neni v potvrzenem cenniku (300 Kč, 440 Kč, 560 Kč, 650 Kč, 790 Kč, 880 Kč, 90 Kč) - zmenu cen potvrzuje majitel"
-    },
-    {
-      "severity": "error",
-      "check": "cena",
-      "page": "internet-ostrava-dubina/index.html",
-      "message": "cena \"570 Kč\" neni v potvrzenem cenniku (300 Kč, 440 Kč, 560 Kč, 650 Kč, 790 Kč, 880 Kč, 90 Kč) - zmenu cen potvrzuje majitel"
-    },
-    {
-      "severity": "error",
-      "check": "cena",
-      "page": "internet-ostrava-dubina/index.html",
-      "message": "cena \"570 Kč\" neni v potvrzenem cenniku (300 Kč, 440 Kč, 560 Kč, 650 Kč, 790 Kč, 880 Kč, 90 Kč) - zmenu cen potvrzuje majitel"
-    },
-    {
-      "severity": "error",
-      "check": "cena",
-      "page": "internet-ostrava-jih/index.html",
-      "message": "cena \"570 Kč\" neni v potvrzenem cenniku (300 Kč, 440 Kč, 560 Kč, 650 Kč, 790 Kč, 880 Kč, 90 Kč) - zmenu cen potvrzuje majitel"
-    },
-    {
-      "severity": "error",
-      "check": "cena",
-      "page": "internet-ostrava-jih/index.html",
-      "message": "cena \"570 Kč\" neni v potvrzenem cenniku (300 Kč, 440 Kč, 560 Kč, 650 Kč, 790 Kč, 880 Kč, 90 Kč) - zmenu cen potvrzuje majitel"
-    },
-    {
-      "severity": "error",
-      "check": "cena",
-      "page": "internet-ostrava-jih/index.html",
-      "message": "cena \"570 Kč\" neni v potvrzenem cenniku (300 Kč, 440 Kč, 560 Kč, 650 Kč, 790 Kč, 880 Kč, 90 Kč) - zmenu cen potvrzuje majitel"
-    },
-    {
-      "severity": "error",
-      "check": "cena",
-      "page": "internet-ostrava-poruba/index.html",
-      "message": "cena \"570 Kč\" neni v potvrzenem cenniku (300 Kč, 440 Kč, 560 Kč, 650 Kč, 790 Kč, 880 Kč, 90 Kč) - zmenu cen potvrzuje majitel"
-    },
-    {
-      "severity": "error",
-      "check": "cena",
-      "page": "internet-ostrava-poruba/index.html",
-      "message": "cena \"570 Kč\" neni v potvrzenem cenniku (300 Kč, 440 Kč, 560 Kč, 650 Kč, 790 Kč, 880 Kč, 90 Kč) - zmenu cen potvrzuje majitel"
-    },
-    {
-      "severity": "error",
-      "check": "cena",
-      "page": "internet-ostrava-poruba/index.html",
-      "message": "cena \"570 Kč\" neni v potvrzenem cenniku (300 Kč, 440 Kč, 560 Kč, 650 Kč, 790 Kč, 880 Kč, 90 Kč) - zmenu cen potvrzuje majitel"
-    },
-    {
-      "severity": "error",
-      "check": "cena",
-      "page": "internet-ostrava-privoz/index.html",
-      "message": "cena \"570 Kč\" neni v potvrzenem cenniku (300 Kč, 440 Kč, 560 Kč, 650 Kč, 790 Kč, 880 Kč, 90 Kč) - zmenu cen potvrzuje majitel"
-    },
-    {
-      "severity": "error",
-      "check": "cena",
-      "page": "internet-ostrava-privoz/index.html",
-      "message": "cena \"570 Kč\" neni v potvrzenem cenniku (300 Kč, 440 Kč, 560 Kč, 650 Kč, 790 Kč, 880 Kč, 90 Kč) - zmenu cen potvrzuje majitel"
-    },
-    {
-      "severity": "error",
-      "check": "cena",
-      "page": "internet-ostrava-privoz/index.html",
-      "message": "cena \"570 Kč\" neni v potvrzenem cenniku (300 Kč, 440 Kč, 560 Kč, 650 Kč, 790 Kč, 880 Kč, 90 Kč) - zmenu cen potvrzuje majitel"
-    },
-    {
-      "severity": "error",
-      "check": "cena",
-      "page": "internet-ostrava-vitkovice/index.html",
-      "message": "cena \"570 Kč\" neni v potvrzenem cenniku (300 Kč, 440 Kč, 560 Kč, 650 Kč, 790 Kč, 880 Kč, 90 Kč) - zmenu cen potvrzuje majitel"
-    },
-    {
-      "severity": "error",
-      "check": "cena",
-      "page": "internet-ostrava-vitkovice/index.html",
-      "message": "cena \"570 Kč\" neni v potvrzenem cenniku (300 Kč, 440 Kč, 560 Kč, 650 Kč, 790 Kč, 880 Kč, 90 Kč) - zmenu cen potvrzuje majitel"
-    },
-    {
-      "severity": "error",
-      "check": "cena",
-      "page": "internet-ostrava-vitkovice/index.html",
-      "message": "cena \"570 Kč\" neni v potvrzenem cenniku (300 Kč, 440 Kč, 560 Kč, 650 Kč, 790 Kč, 880 Kč, 90 Kč) - zmenu cen potvrzuje majitel"
-    },
-    {
-      "severity": "error",
-      "check": "cena",
-      "page": "internet-pustkovec/index.html",
-      "message": "cena \"570 Kč\" neni v potvrzenem cenniku (300 Kč, 440 Kč, 560 Kč, 650 Kč, 790 Kč, 880 Kč, 90 Kč) - zmenu cen potvrzuje majitel"
-    },
-    {
-      "severity": "error",
-      "check": "cena",
-      "page": "internet-pustkovec/index.html",
-      "message": "cena \"570 Kč\" neni v potvrzenem cenniku (300 Kč, 440 Kč, 560 Kč, 650 Kč, 790 Kč, 880 Kč, 90 Kč) - zmenu cen potvrzuje majitel"
-    },
-    {
-      "severity": "error",
-      "check": "cena",
-      "page": "internet-pustkovec/index.html",
-      "message": "cena \"570 Kč\" neni v potvrzenem cenniku (300 Kč, 440 Kč, 560 Kč, 650 Kč, 790 Kč, 880 Kč, 90 Kč) - zmenu cen potvrzuje majitel"
-    },
-    {
-      "severity": "error",
-      "check": "cena",
-      "page": "internet-slezska-ostrava/index.html",
-      "message": "cena \"570 Kč\" neni v potvrzenem cenniku (300 Kč, 440 Kč, 560 Kč, 650 Kč, 790 Kč, 880 Kč, 90 Kč) - zmenu cen potvrzuje majitel"
-    },
-    {
-      "severity": "error",
-      "check": "cena",
-      "page": "internet-slezska-ostrava/index.html",
-      "message": "cena \"570 Kč\" neni v potvrzenem cenniku (300 Kč, 440 Kč, 560 Kč, 650 Kč, 790 Kč, 880 Kč, 90 Kč) - zmenu cen potvrzuje majitel"
-    },
-    {
-      "severity": "error",
-      "check": "cena",
-      "page": "internet-slezska-ostrava/index.html",
-      "message": "cena \"570 Kč\" neni v potvrzenem cenniku (300 Kč, 440 Kč, 560 Kč, 650 Kč, 790 Kč, 880 Kč, 90 Kč) - zmenu cen potvrzuje majitel"
-    },
-    {
-      "severity": "error",
-      "check": "cena",
-      "page": "internet-svinov/index.html",
-      "message": "cena \"570 Kč\" neni v potvrzenem cenniku (300 Kč, 440 Kč, 560 Kč, 650 Kč, 790 Kč, 880 Kč, 90 Kč) - zmenu cen potvrzuje majitel"
-    },
-    {
-      "severity": "error",
-      "check": "cena",
-      "page": "internet-svinov/index.html",
-      "message": "cena \"570 Kč\" neni v potvrzenem cenniku (300 Kč, 440 Kč, 560 Kč, 650 Kč, 790 Kč, 880 Kč, 90 Kč) - zmenu cen potvrzuje majitel"
-    },
-    {
-      "severity": "error",
-      "check": "cena",
-      "page": "internet-svinov/index.html",
-      "message": "cena \"570 Kč\" neni v potvrzenem cenniku (300 Kč, 440 Kč, 560 Kč, 650 Kč, 790 Kč, 880 Kč, 90 Kč) - zmenu cen potvrzuje majitel"
-    },
-    {
-      "severity": "error",
-      "check": "cena",
-      "page": "internet-trebovice/index.html",
-      "message": "cena \"570 Kč\" neni v potvrzenem cenniku (300 Kč, 440 Kč, 560 Kč, 650 Kč, 790 Kč, 880 Kč, 90 Kč) - zmenu cen potvrzuje majitel"
-    },
-    {
-      "severity": "error",
-      "check": "cena",
-      "page": "internet-trebovice/index.html",
-      "message": "cena \"570 Kč\" neni v potvrzenem cenniku (300 Kč, 440 Kč, 560 Kč, 650 Kč, 790 Kč, 880 Kč, 90 Kč) - zmenu cen potvrzuje majitel"
-    },
-    {
-      "severity": "error",
-      "check": "cena",
-      "page": "internet-trebovice/index.html",
-      "message": "cena \"570 Kč\" neni v potvrzenem cenniku (300 Kč, 440 Kč, 560 Kč, 650 Kč, 790 Kč, 880 Kč, 90 Kč) - zmenu cen potvrzuje majitel"
-    },
-    {
-      "severity": "error",
-      "check": "cena",
-      "page": "internet-vyskovice/index.html",
-      "message": "cena \"570 Kč\" neni v potvrzenem cenniku (300 Kč, 440 Kč, 560 Kč, 650 Kč, 790 Kč, 880 Kč, 90 Kč) - zmenu cen potvrzuje majitel"
-    },
-    {
-      "severity": "error",
-      "check": "cena",
-      "page": "internet-vyskovice/index.html",
-      "message": "cena \"570 Kč\" neni v potvrzenem cenniku (300 Kč, 440 Kč, 560 Kč, 650 Kč, 790 Kč, 880 Kč, 90 Kč) - zmenu cen potvrzuje majitel"
-    },
-    {
-      "severity": "error",
-      "check": "cena",
-      "page": "internet-vyskovice/index.html",
-      "message": "cena \"570 Kč\" neni v potvrzenem cenniku (300 Kč, 440 Kč, 560 Kč, 650 Kč, 790 Kč, 880 Kč, 90 Kč) - zmenu cen potvrzuje majitel"
-    },
-    {
-      "severity": "error",
-      "check": "cena",
-      "page": "internet-zabreh/index.html",
-      "message": "cena \"570 Kč\" neni v potvrzenem cenniku (300 Kč, 440 Kč, 560 Kč, 650 Kč, 790 Kč, 880 Kč, 90 Kč) - zmenu cen potvrzuje majitel"
-    },
-    {
-      "severity": "error",
-      "check": "cena",
-      "page": "internet-zabreh/index.html",
-      "message": "cena \"570 Kč\" neni v potvrzenem cenniku (300 Kč, 440 Kč, 560 Kč, 650 Kč, 790 Kč, 880 Kč, 90 Kč) - zmenu cen potvrzuje majitel"
-    },
-    {
-      "severity": "error",
-      "check": "cena",
-      "page": "internet-zabreh/index.html",
-      "message": "cena \"570 Kč\" neni v potvrzenem cenniku (300 Kč, 440 Kč, 560 Kč, 650 Kč, 790 Kč, 880 Kč, 90 Kč) - zmenu cen potvrzuje majitel"
-    },
     {
       "severity": "error",
       "check": "cena",
@@ -333,42 +69,6 @@
       "severity": "error",
       "check": "cena",
       "page": "poda-karvina/index.html",
-      "message": "cena \"570 Kč\" neni v potvrzenem cenniku (300 Kč, 440 Kč, 560 Kč, 650 Kč, 790 Kč, 880 Kč, 90 Kč) - zmenu cen potvrzuje majitel"
-    },
-    {
-      "severity": "error",
-      "check": "cena",
-      "page": "tarify/index.html",
-      "message": "cena \"570 Kč\" neni v potvrzenem cenniku (300 Kč, 440 Kč, 560 Kč, 650 Kč, 790 Kč, 880 Kč, 90 Kč) - zmenu cen potvrzuje majitel"
-    },
-    {
-      "severity": "error",
-      "check": "cena",
-      "page": "tarify/index.html",
-      "message": "cena \"570 Kč\" neni v potvrzenem cenniku (300 Kč, 440 Kč, 560 Kč, 650 Kč, 790 Kč, 880 Kč, 90 Kč) - zmenu cen potvrzuje majitel"
-    },
-    {
-      "severity": "error",
-      "check": "cena",
-      "page": "tarify/index.html",
-      "message": "cena \"570 Kč\" neni v potvrzenem cenniku (300 Kč, 440 Kč, 560 Kč, 650 Kč, 790 Kč, 880 Kč, 90 Kč) - zmenu cen potvrzuje majitel"
-    },
-    {
-      "severity": "error",
-      "check": "cena",
-      "page": "tarify/index.html",
-      "message": "cena \"570 Kč\" neni v potvrzenem cenniku (300 Kč, 440 Kč, 560 Kč, 650 Kč, 790 Kč, 880 Kč, 90 Kč) - zmenu cen potvrzuje majitel"
-    },
-    {
-      "severity": "error",
-      "check": "cena",
-      "page": "tarify/index.html",
-      "message": "cena \"570 Kč\" neni v potvrzenem cenniku (300 Kč, 440 Kč, 560 Kč, 650 Kč, 790 Kč, 880 Kč, 90 Kč) - zmenu cen potvrzuje majitel"
-    },
-    {
-      "severity": "error",
-      "check": "cena",
-      "page": "tarify/index.html",
       "message": "cena \"570 Kč\" neni v potvrzenem cenniku (300 Kč, 440 Kč, 560 Kč, 650 Kč, 790 Kč, 880 Kč, 90 Kč) - zmenu cen potvrzuje majitel"
     }
   ],
