@@ -3,6 +3,7 @@ const LEAD_FROM_EMAIL = process.env.LEAD_FROM_EMAIL || "InternetOstrava.cz <lead
 const RESEND_API_KEY = process.env.RESEND_API_KEY;
 const N8N_LEAD_WEBHOOK = process.env.N8N_LEAD_WEBHOOK;
 const N8N_LEAD_TOKEN = process.env.N8N_LEAD_TOKEN;
+const { checkCoverage, describeForEmail } = require("./_lib/coverage");
 
 function cleanText(value, maxLength = 1000) {
   return String(value || "").trim().slice(0, maxLength);
@@ -30,6 +31,7 @@ function buildEmailHtml(lead) {
       ${row("Typ", lead.type === "callback" ? "Zpetne zavolani" : lead.type === "order" ? "Nezavazna objednavka" : "Overeni dostupnosti")}
       ${row("Tarif", lead.tarif)}
       ${row("Adresa", lead.address)}
+      ${row("Overeni adresy", lead.coverageText)}
       ${row("Telefon", lead.phone)}
       ${row("E-mail", lead.email)}
       ${row("Poznamka", lead.note)}
@@ -86,6 +88,7 @@ async function forwardLeadToN8n(lead) {
     : "Ověření dostupnosti";
   const message = [
     lead.tarif ? `Tarif: ${lead.tarif}` : "",
+    lead.coverageText ? `Ověření adresy: ${lead.coverageText}` : "",
     lead.note,
     lead.utmSource ? `UTM source: ${lead.utmSource}` : "",
     lead.utmMedium ? `UTM medium: ${lead.utmMedium}` : "",
@@ -161,12 +164,31 @@ module.exports = async function handler(request, response) {
       utmSource: cleanText(payload.utm_source, 120),
       utmMedium: cleanText(payload.utm_medium, 120),
       utmCampaign: cleanText(payload.utm_campaign, 160),
+      addressId: cleanText(payload.address_id, 20),
+      coverageText: "",
       createdAt: new Date().toISOString()
     };
 
     const callbackLead = lead.type === "callback";
     if (!lead.phone || !isValidPhone(lead.phone) || (!callbackLead && !lead.address)) {
       return response.status(400).json({ ok: false, error: "invalid_required_fields" });
+    }
+
+    // Automaticke overeni adresy (max. ~5 s). Pri chybe lead projde dal s poznamkou "proverit rucne".
+    let coverage = null;
+    if (!callbackLead && lead.address && payload.check_address === "1") {
+      coverage = await checkCoverage({ address: lead.address, addressId: lead.addressId });
+      lead.coverageText = describeForEmail(coverage);
+      if (coverage.resolvedAddress && coverage.addressId) lead.address = coverage.resolvedAddress;
+    }
+    const publicCoverage = coverage
+      ? { status: coverage.status, maxMbps: coverage.maxMbps, offers: coverage.offers }
+      : undefined;
+
+    // Test na Vercel preview: overeni probehne, ale e-mail ani n8n se neodesle.
+    const host = String(request.headers.host || "");
+    if (payload.dry_run === "1" && /\.vercel\.app$/.test(host)) {
+      return response.status(200).json({ ok: true, configured: true, dryRun: true, coverage: publicCoverage, coverageText: lead.coverageText });
     }
 
     const [mailResult] = await Promise.allSettled([
@@ -176,15 +198,15 @@ module.exports = async function handler(request, response) {
 
     if (mailResult.status === "rejected") {
       console.error(mailResult.reason);
-      return response.status(202).json({ ok: true, configured: false, fallback: "mailto", delivery: "resend_failed" });
+      return response.status(202).json({ ok: true, configured: false, fallback: "mailto", delivery: "resend_failed", coverage: publicCoverage });
     }
 
     const mail = mailResult.value;
     if (!mail.configured) {
-      return response.status(202).json({ ok: true, configured: false, fallback: "mailto" });
+      return response.status(202).json({ ok: true, configured: false, fallback: "mailto", coverage: publicCoverage });
     }
 
-    return response.status(200).json({ ok: true, configured: true });
+    return response.status(200).json({ ok: true, configured: true, coverage: publicCoverage });
   } catch (error) {
     console.error(error);
     return response.status(500).json({ ok: false, error: "lead_submit_failed" });

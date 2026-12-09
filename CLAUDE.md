@@ -26,6 +26,7 @@ Při jakékoli úpravě stránky nejdřív urči, do které zóny patří. Po ú
 
 - Kontakt: telefon 777 425 230 jednotně na celém webu (obě zóny); e-mail podle zóny — Ads/neutrální zóna: info@internetostrava.cz, PODA zóna: terc@obchod.poda.cz. Mobilní lišta v main.js přebírá telefon z tel: odkazu stránky.
 - Leady chodí na terc@obchod.poda.cz (api/leads.js, env LEAD_TO_EMAIL; fallback mailto v assets/main.js)
+- Overenie adresy (homepage, /tarify/): formulár s `data-address-check` → našepkávač `/api/adresa` + po odoslaní `/api/leads` overí dostupnosť (api/_lib/coverage.js, interné API operátora, env `ADDRESS_API_TOKEN`) a stránka ukáže len naše tarify zo šablóny `<template id="coverage-result">`. Bez tokenu/pri chybe sa ukáže „Zjistíme, jaké jsou na vaší adrese možnosti“. Ceny v šablóne sú v HTML, takže ich stráži seo-audit. Na *.vercel.app preview pole `dry_run=1` neodošle e-mail ani n8n.
 - Ceny (tarify PODA od 8. 12. 2026, vše 2 000/2 000 nebo 5 000/5 000 Mb/s):
   - Giga 2000 + TV / 2Giga (TV Basic 85+ kanálů): **300 Kč prvních 12 měsíců, poté 560 Kč** – nikdy neuvádět 300 Kč jako trvalou cenu
   - Giga 2000 + TV 10 programů / 2Gb + TV Mých 10: **440 Kč prvních 12 měsíců, poté 650 Kč**

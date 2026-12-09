@@ -7,7 +7,7 @@
   <link rel="canonical" href="https://internetostrava.cz/tarify/"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=2"><link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=2"><link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0a0f13"><meta name="geo.region" content="CZ-80"><meta name="geo.placename" content="Ostrava"><meta name="geo.position" content="49.8209;18.2625"><meta name="ICBM" content="49.8209, 18.2625">
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/oswald-latin-ext.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/oswald-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/redesign.css?v=r32">
+  <link rel="stylesheet" href="/assets/redesign.css?v=r33">
   <meta property="og:title" content="Tarify internetu Ostrava | Od 300 Kč na první rok">
   <meta property="og:description" content="Optický internet od 300 Kč měsíčně na prvních 12 měsíců, až 5 Gb/s, s televizí i bez ní. Dostupnost ověříme podle adresy.">
   <meta property="og:type" content="website">
@@ -90,7 +90,7 @@
   }
   </script>
   <meta name="gtm-id" content="">
-  <script src="/assets/analytics.js?v=r32" defer></script>
+  <script src="/assets/analytics.js?v=r33" defer></script>
 </head>
 <body class="home-redesign">
   <header class="site-header">
@@ -297,7 +297,7 @@
         <span class="modal-tariff__name" data-modal-tariff-name></span>
         <span class="modal-tariff__price" data-modal-tariff-price></span>
       </div>
-      <form name="modal-overeni-dostupnosti" action="/api/leads" method="post" data-lead-form>
+      <form name="modal-overeni-dostupnosti" action="/api/leads" method="post" data-lead-form data-address-check>
         <div class="form-grid">
           <input type="hidden" name="lead_type" value="availability" data-modal-type-input>
           <input type="hidden" name="tarif" value="" data-modal-tariff-input>
@@ -331,7 +331,29 @@
     </section>
   </div>
 
-  <script src="/assets/main.js?v=r32" defer></script>
+  <script src="/assets/main.js?v=r33" defer></script>
+  <template id="coverage-result">
+    <div class="coverage" tabindex="-1" role="status">
+      <p class="coverage__sent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Děkujeme, dotaz máme. Ozveme se do 30 minut.</p>
+      <div data-cov-optical hidden>
+        <h3 class="coverage__title">Na adrese je dostupná optika až <span data-cov-speed>2 Gb/s</span></h3>
+        <p class="coverage__addr" data-cov-address></p>
+        <ul class="coverage__offers">
+          <li data-offer="g2tv"><b>Giga 2000 + TV</b><span>2 000 / 2 000 Mb/s, televize 85+ kanálů</span><em>300 Kč prvních 12 měsíců, poté 560 Kč</em></li>
+          <li data-offer="g2tv10"><b>Giga 2000 + TV 10 programů</b><span>2 000 / 2 000 Mb/s, + 10 stanic dle výběru</span><em>440 Kč prvních 12 měsíců, poté 650 Kč</em></li>
+          <li data-offer="g5"><b>Giga 5000</b><span>5 000 / 5 000 Mb/s, bez televize</span><em>790 Kč měsíčně</em></li>
+          <li data-offer="g5tv10"><b>Giga 5000 + TV 10 programů</b><span>5 000 / 5 000 Mb/s, + 10 stanic dle výběru</span><em>880 Kč měsíčně</em></li>
+        </ul>
+        <p class="coverage__note">Výběr tarifu a finální nabídku s vámi potvrdíme v telefonu podle přesné adresy.</p>
+      </div>
+      <div data-cov-unknown hidden>
+        <h3 class="coverage__title">Zjistíme, jaké jsou na vaší adrese možnosti</h3>
+        <p class="coverage__addr" data-cov-address></p>
+        <p class="coverage__note">Adresu prověříme ručně a v telefonu vám řekneme, co je u vás dostupné a za kolik.</p>
+      </div>
+    </div>
+  </template>
+  <script src="/assets/address-check.js?v=r33" defer></script>
 </body>
 </html>
 

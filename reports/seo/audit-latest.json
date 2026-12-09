@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T21:49:24.812Z",
+  "generatedAt": "2026-12-09T22:49:27.706Z",
   "pages": 41,
   "indexable": 39,
   "schemaBlocks": 38,
@@ -7,7 +7,7 @@
   "thinPages": [],
   "wordCounts": {
     "/dostupnost/": 1093,
-    "/": 1154,
+    "/": 1285,
     "/internet-belsky-les/": 1231,
     "/internet-hrabuvka/": 1622,
     "/internet-hulvaky/": 1459,
@@ -28,7 +28,7 @@
     "/internet-zabreh/": 1481,
     "/kontakt/": 733,
     "/lokality/": 930,
-    "/ochrana-udaju/": 724,
+    "/ochrana-udaju/": 771,
     "/poda-dostupnost/": 1448,
     "/poda-internet-ostrava/": 1528,
     "/poda-karvina/": 1541,
@@ -44,7 +44,7 @@
     "/poradna/problem-u-poskytovatele-nebo-doma/": 735,
     "/poradna/slaba-wifi-v-panelaku/": 742,
     "/poradna/vysoky-ping-pri-hrani/": 746,
-    "/tarify/": 1417
+    "/tarify/": 1548
   },
   "errors": [],
   "warnings": []
