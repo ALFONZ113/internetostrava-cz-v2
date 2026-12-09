@@ -32,7 +32,8 @@ Při jakékoli úpravě stránky nejdřív urči, do které zóny patří. Po ú
   - Giga 5000 / 5Giga: 790 Kč; Giga 5000 + TV 10 programů / 5Giga + TV Mých 10: 880 Kč
   - u 2Giga tarifů po 12 měsících možnost změny tarifu; instalace zdarma; volitelně mesh router Wi-Fi 7 za 90 Kč/měs.
   - 300M a 300M a TV Start majitel nenabízí – na web nedávat. Starý tarif za 570 Kč zanikl.
-  - Zatím nepotvrzeno (nedávat na web): délka smlouvy/závazku, počet stanic TV Mých 10 a TV Start, do kdy platí akce 300/440 Kč a HBO zdarma
+  - Televize (potvrzeno 9. 12. 2026, poda.cz detail tarifu): 2Giga / Giga 2000 + TV = TV Basic 85+ kanálů; 2Gb + TV Mých 10 / Giga 2000 + TV 10 programů i 5Giga + TV Mých 10 / Giga 5000 + TV 10 programů = 103 + 10 stanic (5Giga potvrdil Milanko 9. 12.). HBO zdarma na web nedávat (rozhodnutí majitele). Na kartách tarifů jsou počty kanálů v rozbalovacím detailu „Více o tarifu“ (`details.v3-tc__more`), popis karty mluví o internetu.
+  - Zatím nepotvrzeno (nedávat na web): délka smlouvy/závazku, počet stanic TV Start, do kdy platí akce 300/440 Kč
 - Žádné nepodložené superlativy, procenta pokrytí, falešné recenze ani review schema (viz .agents/skills/build-internetostrava-site/references/publishing-rules.md)
 - Vždy komunikovat, že dostupnost a finální nabídka se ověřují podle přesné adresy
 

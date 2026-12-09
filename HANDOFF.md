@@ -2,6 +2,30 @@
 
 Najnovší záznam je **hore**. Jeden záznam = jedna dokončená pracovná dávka (Claude Code, Codex, ChatGPT, Hermes alebo ručne). Žiadne heslá, tokeny ani údaje zákazníkov. Šablóna a pravidlá: wiki `30-sablony/handoff.md` a `10-wiki/handoff/README.md` v ALFONZ113/osobna-wiki.
 
+## 2026-12-09 – NÁVRH redizajnu v4 „Světlo k domu“ (prototyp, nemergovať)
+
+- **Projekt:** InternetOstrava.cz
+- **Vykonaná úloha:** Klikateľný prototyp homepage (Ads zóna) a /internet-ostrava-poruba/ (PODA zóna) v novom rozložení: menej textu na očiach, SEO text presunutý do rozbaľovacích sekcií (nič nezmazané), motion cez CSS + IntersectionObserver. Nové súbory assets/v4.css a assets/v4.js (bez knižníc), načítané len na týchto 2 stránkach namiesto motion.js. Karty taríf, formuláre (/api/leads), okno a mobilná lišta z main.js ostávajú. Súhlas: checkbox nahradený vetou pod tlačidlom; pätička: drobný riadok Milan Terč · IČO. Vetva vychádza z PR 26 (karty s detailom).
+- **Nástroj:** Claude Code
+- **Výsledok:** vetva `claude/project-thread-usmyp8`, draft PR „NÁVRH v4“ – len na náhľad
+- **Odkaz:** project files `redizajn-v4/` (snímky 390 px a desktop, nákres, zdôvodnenie)
+- **Testovanie:** `npm run check` OK, `npm run seo:audit` 0 chýb / 0 varovaní. Playwright lokálne 390×844 a 1440×900, /api/leads zablokované, nič neodoslané.
+- **Nasadenie:** NIE. Prototyp, nemergovať. Produkčná verzia by išla cez generátor lokalít (scripts/build-lokality.mjs) pre všetkých 18 lokalít.
+- **Zostávajúce problémy:** main.js: ak je .city-marquee skrytý cez display:none, fillMarquee() sa zacyklí (šírka 0) – v návrhu obídené prázdnym `<div class="city-marquee" hidden>`; pri nasadení opraviť guard v main.js. Merania (GTM) stále chýbajú.
+- **Ďalší krok:** Milanko pozrie Vercel preview na mobile, vyberie čo ponechať; potom plán nasadenia po stránkach (homepage → /tarify/ → generátor lokalít).
+
+## 2026-12-09 – Karty tarifů, pás čísel a /tarify/ podle auditu
+
+- **Projekt:** InternetOstrava.cz
+- **Vykonaná úloha:** Podle auditu (body 2–4, Milanko schválil 9. 12.): (1) karty tarifů na homepage, /tarify/ a 18 lokálních stránkách: popis karty mluví o internetu, počty kanálů jsou v rozbalovacím detailu „Více o tarifu“ (Basic 85+ kanálů, Mých 10 = 103 + 10 stanic podle detailu tarifu na poda.cz, u 5000 + TV potvrdil Milanko); Ads zóna drží neutrální názvy. (2) Opravený pás čísel pod hero na homepage: pravidlo `.v3-stat span` zasahovalo i číslo (`.v3-stat > span`), čísla jsou velká, jednotky na stejném řádku, Mb/s už není kapitálkami (MB/S) ani v rychlostních pruzích. (3) /tarify/: nižší hero (`.subhero.is-compact`), tarify jako karty z homepage (4 vedle sebe, tablet 2, mobil 1), individuální nabídka pod kartami. (4) Mobilní lišta Zavolat / Ověřit se schová, dokud je na obrazovce karta tarifu (main.js, `body.tariff-card-visible`). seo-audit nepočítá detail tarifu jako FAQ. Cache token r31 → r32, generátor lokalit r30 → r32.
+- **Nástroj:** Claude Code
+- **Výsledok:** vetva `claude/project-thread-fi9o8g`, draft PR do main
+- **Odkaz:** PR „Karty tarifů, pás čísel a /tarify/“; snímky v project files `audit-2026-12/po-uprave/`
+- **Testovanie:** `npm run check` OK, `npm run seo:audit` 0 chyb / 0 varování. Playwright lokálne 390×844 a 1440×900: první karta na /tarify/ začíná na 491 px (mobil) a 560 px (desktop, předtím ~860), lišta na kartách skrytá, detail se rozbalí.
+- **Nasadenie:** nenasadené, čaká na Milankov súhlas s merge
+- **Zostávajúce problémy:** HBO zdarma Milanko na web nechce; seznamy tarifů na /dostupnost/ a /poda-internet-ostrava/ zůstaly ve starém řádkovém stylu; datum „Aktualizováno 7. 11. 2026“ na lokalitách. Audit body 1 (měření GTM) a 5 (identita, recenze, checkbox) čekají na rozhodnutí.
+- **Ďalší krok:** pozrieť Vercel preview na mobile, merge; odpovedať na otvorené otázky z auditu.
+
 ## 2026-12-09 – Hero 2 GIGA na homepage a okno „Ověřit 5 GIGA“ na /tarify/
 
 - **Projekt:** InternetOstrava.cz
