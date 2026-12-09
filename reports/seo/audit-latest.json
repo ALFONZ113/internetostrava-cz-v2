@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T21:38:54.119Z",
+  "generatedAt": "2026-12-09T21:45:14.296Z",
   "pages": 41,
   "indexable": 39,
   "schemaBlocks": 38,
@@ -44,7 +44,7 @@
     "/poradna/problem-u-poskytovatele-nebo-doma/": 727,
     "/poradna/slaba-wifi-v-panelaku/": 734,
     "/poradna/vysoky-ping-pri-hrani/": 738,
-    "/tarify/": 1406
+    "/tarify/": 1409
   },
   "errors": [],
   "warnings": []
