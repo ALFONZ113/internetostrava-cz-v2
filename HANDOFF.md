@@ -14,6 +14,18 @@ Najnovší záznam je **hore**. Jeden záznam = jedna dokončená pracovná dáv
 - **Zostávajúce problémy:** HBO zdarma Milanko na web nechce; seznamy tarifů na /dostupnost/ a /poda-internet-ostrava/ zůstaly ve starém řádkovém stylu; datum „Aktualizováno 7. 11. 2026“ na lokalitách. Meranie (GTM) odložené, Google firemný profil Milanko nemá; redizajn a skrátenie textov rieši iný thread.
 - **Ďalší krok:** pozrieť Vercel preview na mobile, merge; odpovedať na otvorené otázky z auditu.
 
+## 2026-12-09 – Overenie adresy a tarify priamo z databázy operátora (homepage, /tarify/)
+
+- **Projekt:** InternetOstrava.cz
+- **Vykonaná úloha:** Prenesené overenie adresy z overdostupnost.cz (Lovable). Pole adresy na homepage (hero, spodný formulár, okno) a v okne na /tarify/ našepkáva adresy z databázy operátora (`/api/adresa`). Po odoslaní telefónu `/api/leads` overí dostupnosť (ID adresy alebo jednoznačná zhoda ručne napísanej adresy), výsledok pridá do e-mailu a n8n a stránka namiesto presmerovania na /dekujeme/ ukáže naše tarify (Giga 2000 + TV, Giga 2000 + TV 10 programů, pri 5 Gb/s aj Giga 5000 a Giga 5000 + TV 10 programů) s cenami z facts.json. Bez optiky / nenájdená / nejednoznačná adresa / chyba → „Zjistíme, jaké jsou na vaší adrese možnosti“. Mapy.cz vynechané. Veta do /ochrana-udaju/. Cache token r32 → r33.
+- **Nástroj:** Claude Code
+- **Výsledok:** vetva `claude/project-thread-rqqi12`, draft PR do main
+- **Odkaz:** PR „Overenie adresy a tarify po odoslaní“; plán v project files `overenie-adresy/plan-overenie-adresy.md`
+- **Testovanie:** `npm run check` OK, `npm run seo:audit` 0 chýb / 0 varovaní. Unit test serverovej logiky s podvrhnutým API (mapovanie tarifov, prísna zhoda adresy, dry_run, kontrola Origin). Playwright lokálne 390 px a 1440 px s podvrhnutými /api: našepkávač, výber šípkami, ID adresy v payloade, panel tarifov, panel „Zjistíme“, okno sa po zatvorení vráti na prázdny formulár. Skutočné API operátora odtiaľto nedostupné (sieť), overiť na preview po nastavení tokenu.
+- **Nasadenie:** nenasadené, draft PR
+- **Zostávajúce problémy:** chýba env `ADDRESS_API_TOKEN` vo Verceli (Milanko). Neoficiálne API operátora bez SLA – pri výpadku formulár funguje ako predtým. Konverzia pri overení sa už nemeria návštevou /dekujeme/, ale udalosťami `lead_submit` a `coverage_result` v dataLayer.
+- **Ďalší krok:** nastaviť token, test na preview s `dry_run`, potom merge; neskôr zapojiť do redizajnu v4 a na lokálne stránky.
+
 ## 2026-12-09 – Hero 2 GIGA na homepage a okno „Ověřit 5 GIGA“ na /tarify/
 
 - **Projekt:** InternetOstrava.cz

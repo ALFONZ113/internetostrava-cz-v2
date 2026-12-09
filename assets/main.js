@@ -160,6 +160,9 @@ function closeLeadModal() {
 function openLeadModal(trigger) {
   if (!leadModal) return;
   lastModalTrigger = trigger;
+  // Po předchozím odeslání v okně vrátíme prázdný formulář místo výsledku ověření.
+  leadModal.querySelectorAll(".coverage").forEach((panel) => panel.remove());
+  leadModal.querySelectorAll("form[hidden]").forEach((form) => { form.hidden = false; });
   configureLeadModal(trigger);
   leadModal.hidden = false;
   document.body.classList.add("modal-open");
@@ -301,6 +304,11 @@ document.querySelectorAll("[data-lead-form], [data-email-form]").forEach((form) 
           utm_campaign: payload.utm_campaign
         });
         clearDraft();
+        // Formulář s ověřením adresy ukáže výsledek a tarify přímo na stránce místo přesměrování.
+        if (form.hasAttribute("data-address-check") && data.coverage && window.addressCheck?.show(form, data.coverage)) {
+          form.reset();
+          return;
+        }
         window.location.href = "/dekujeme/";
         return;
       }
