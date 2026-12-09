@@ -7,7 +7,7 @@
   <link rel="canonical" href="https://internetostrava.cz/tarify/"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=2"><link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=2"><link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0a0f13"><meta name="geo.region" content="CZ-80"><meta name="geo.placename" content="Ostrava"><meta name="geo.position" content="49.8209;18.2625"><meta name="ICBM" content="49.8209, 18.2625">
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/oswald-latin-ext.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/oswald-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/redesign.css?v=r31">
+  <link rel="stylesheet" href="/assets/redesign.css?v=r32">
   <meta property="og:title" content="Tarify internetu Ostrava | Od 300 Kč na první rok">
   <meta property="og:description" content="Optický internet od 300 Kč měsíčně na prvních 12 měsíců, až 5 Gb/s, s televizí i bez ní. Dostupnost ověříme podle adresy.">
   <meta property="og:type" content="website">
@@ -90,7 +90,7 @@
   }
   </script>
   <meta name="gtm-id" content="">
-  <script src="/assets/analytics.js?v=r31" defer></script>
+  <script src="/assets/analytics.js?v=r32" defer></script>
 </head>
 <body class="home-redesign">
   <header class="site-header">
@@ -122,7 +122,7 @@
       <div class="city-marquee-group"></div>
     </div>
   </div>
-    <section class="subhero photo">
+    <section class="subhero photo is-compact">
       <img src="/assets/vitkovice-skyline.webp" alt="Panorama Ostravy s vysokou pecí a věží radnice" loading="eager">
       <div class="scrim" aria-hidden="true"></div>
       <div class="wrap">
@@ -132,34 +132,61 @@
       </div>
     </section>
 
-    <section class="section soft-2">
+    <section class="section soft-2 v3-tarify-sec">
       <div class="wrap">
-        <div class="tariff-rows">
-          <div class="tariff-row feature">
-            <div class="tprice"><b>300 <small>Kč</small></b><span>/ měsíc prvních 12 měsíců<br>poté 560 Kč</span></div>
-            <div class="tinfo"><div class="tname">Giga 2000 + TV <span class="ttag">Oblíbená</span></div><div class="tdesc">optický internet · základní televize s 85+ kanály · až 2 000 / 2 000 Mb/s</div></div>
-            <div class="tact"><a class="btn btn-dark" href="/dostupnost/" data-open-lead-modal data-lead-intent="order" data-tariff="Giga 2000 + TV" data-tariff-price="300 Kč / měsíc, poté 560 Kč">Chci tento tarif</a></div>
-          </div>
-          <div class="tariff-row">
-            <div class="tprice"><b>440 <small>Kč</small></b><span>/ měsíc prvních 12 měsíců<br>poté 650 Kč</span></div>
-            <div class="tinfo"><div class="tname">Giga 2000 + TV 10 programů</div><div class="tdesc">optický internet · televize + 10 stanic dle výběru · až 2 000 / 2 000 Mb/s</div></div>
-            <div class="tact"><a class="btn btn-line" href="/dostupnost/" data-open-lead-modal data-lead-intent="order" data-tariff="Giga 2000 + TV 10 programů" data-tariff-price="440 Kč / měsíc, poté 650 Kč">Chci tento tarif</a></div>
-          </div>
-          <div class="tariff-row">
-            <div class="tprice"><b>790 <small>Kč</small></b><span>/ měsíc</span></div>
-            <div class="tinfo"><div class="tname">Giga 5000</div><div class="tdesc">samostatný internet bez televize · náročný provoz · až 5 000 / 5 000 Mb/s</div></div>
-            <div class="tact"><a class="btn btn-primary" href="/dostupnost/" data-open-lead-modal data-tariff="Giga 5000" data-tariff-price="790 Kč / měsíc" data-lead-eyebrow="5 000 / 5 000 Mb/s" data-lead-title="Ověřit 5 GIGA" data-lead-intro="Pošlete adresu a telefon. Ověříme, jestli u vás jde zapojit 5 GIGA, a ozveme se do 30 minut." data-lead-submit="Ověřit dostupnost →">Ověřit 5 GIGA na adrese</a></div>
-          </div>
-          <div class="tariff-row">
-            <div class="tprice"><b>880 <small>Kč</small></b><span>/ měsíc</span></div>
-            <div class="tinfo"><div class="tname">Giga 5000 + TV 10 programů</div><div class="tdesc">optický internet · televize + 10 stanic dle výběru · až 5 000 / 5 000 Mb/s</div></div>
-            <div class="tact"><a class="btn btn-line" href="/dostupnost/" data-open-lead-modal data-lead-intent="order" data-tariff="Giga 5000 + TV 10 programů" data-tariff-price="880 Kč / měsíc">Chci tento tarif</a></div>
-          </div>
-          <div class="tariff-row">
-            <div class="tprice"><b style="font-size:clamp(1.5rem,2.6vw,2rem)">Na míru</b><span>podle potřeb</span></div>
-            <div class="tinfo"><div class="tname">Individuální tarif</div><div class="tdesc">senior nebo individuální nabídka · možnost levnější varianty · internet i s televizí</div></div>
-            <div class="tact"><a class="btn btn-line" href="/dostupnost/" data-open-lead-modal data-lead-intent="order" data-tariff="Individuální tarif" data-tariff-price="na míru">Chci tento tarif</a></div>
-          </div>
+        <div class="v3-tariffs v3-tariffs--4">
+          <article class="v3-tc is-ft">
+            <span class="v3-tc__tag">Oblíbená</span>
+            <h3>Giga 2000 + TV</h3>
+            <p class="v3-tc__sub">Rychlý optický internet pro celou domácnost, streamování i práci z domova.</p>
+            <div class="v3-tc__pr"><b>300</b><span>Kč / měsíc</span></div>
+            <p class="v3-tc__sub">prvních 12 měsíců, poté 560 Kč měsíčně</p>
+            <div class="v3-bar"><div class="row"><span>↓ Stahování</span><b>2 000 Mb/s</b></div><div class="tr"><i style="width:40%"></i></div></div>
+            <div class="v3-bar"><div class="row"><span>↑ Odesílání</span><b>2 000 Mb/s</b></div><div class="tr"><i style="width:40%"></i></div></div>
+            <ul><li>Televize v ceně</li><li>Po 12 měsících možnost změny tarifu</li><li>Instalace zdarma</li></ul>
+            <details class="v3-tc__more"><summary>Více o tarifu</summary><ul><li>Televize: <b>85+ kanálů</b> v ceně</li><li>Stejná rychlost nahoru i dolů</li><li>Mesh router Wi-Fi 7 volitelně za 90 Kč měsíčně</li></ul></details>
+            <a class="btn btn-primary" href="/dostupnost/" data-open-lead-modal data-lead-intent="order" data-tariff="Giga 2000 + TV" data-tariff-price="300 Kč / měsíc, poté 560 Kč">Chci tento tarif</a>
+          </article>
+          <article class="v3-tc">
+            <span class="v3-tc__tag">S výběrem stanic</span>
+            <h3>Giga 2000 + TV 10 programů</h3>
+            <p class="v3-tc__sub">Stejně rychlý optický internet a k tomu televize se stanicemi podle vás.</p>
+            <div class="v3-tc__pr"><b>440</b><span>Kč / měsíc</span></div>
+            <p class="v3-tc__sub">prvních 12 měsíců, poté 650 Kč měsíčně</p>
+            <div class="v3-bar"><div class="row"><span>↓ Stahování</span><b>2 000 Mb/s</b></div><div class="tr"><i style="width:40%"></i></div></div>
+            <div class="v3-bar"><div class="row"><span>↑ Odesílání</span><b>2 000 Mb/s</b></div><div class="tr"><i style="width:40%"></i></div></div>
+            <ul><li>Televize s výběrem stanic v ceně</li><li>Po 12 měsících možnost změny tarifu</li><li>Instalace zdarma</li></ul>
+            <details class="v3-tc__more"><summary>Více o tarifu</summary><ul><li>Televize: <b>103 + 10 stanic</b>, 10 si vyberete sami</li><li>Stejná rychlost nahoru i dolů</li><li>Mesh router Wi-Fi 7 volitelně za 90 Kč měsíčně</li></ul></details>
+            <a class="btn btn-dark" href="/dostupnost/" data-open-lead-modal data-lead-intent="order" data-tariff="Giga 2000 + TV 10 programů" data-tariff-price="440 Kč / měsíc, poté 650 Kč">Chci tento tarif</a>
+          </article>
+          <article class="v3-tc">
+            <span class="v3-tc__tag">Nejvyšší rychlost</span>
+            <h3>Giga 5000</h3>
+            <p class="v3-tc__sub">Nejrychlejší optický internet z nabídky pro náročný provoz a hodně zařízení.</p>
+            <div class="v3-tc__pr"><b>790</b><span>Kč / měsíc</span></div>
+            <p class="v3-tc__sub">bez televize</p>
+            <div class="v3-bar"><div class="row"><span>↓ Stahování</span><b>5 000 Mb/s</b></div><div class="tr"><i style="width:100%"></i></div></div>
+            <div class="v3-bar"><div class="row"><span>↑ Odesílání</span><b>5 000 Mb/s</b></div><div class="tr"><i style="width:100%"></i></div></div>
+            <ul><li>Samostatný internet bez televize</li><li>Home office, velké soubory, hraní</li><li>Instalace zdarma</li></ul>
+            <details class="v3-tc__more"><summary>Více o tarifu</summary><ul><li>Nejvyšší rychlost z nabídky: <b>5 000 / 5 000 Mb/s</b></li><li>Stejná rychlost nahoru i dolů</li><li>Mesh router Wi-Fi 7 volitelně za 90 Kč měsíčně</li></ul></details>
+            <a class="btn btn-primary" href="/dostupnost/" data-open-lead-modal data-tariff="Giga 5000" data-tariff-price="790 Kč / měsíc" data-lead-eyebrow="5 000 / 5 000 Mb/s" data-lead-title="Ověřit 5 GIGA" data-lead-intro="Pošlete adresu a telefon. Ověříme, jestli u vás jde zapojit 5 GIGA, a ozveme se do 30 minut." data-lead-submit="Ověřit dostupnost →">Ověřit 5 GIGA na adrese</a>
+          </article>
+          <article class="v3-tc">
+            <span class="v3-tc__tag">5 GIGA s televizí</span>
+            <h3>Giga 5000 + TV 10 programů</h3>
+            <p class="v3-tc__sub">Nejrychlejší optický internet a k tomu televize se stanicemi podle vás.</p>
+            <div class="v3-tc__pr"><b>880</b><span>Kč / měsíc</span></div>
+            <p class="v3-tc__sub">internet i televize v jedné ceně</p>
+            <div class="v3-bar"><div class="row"><span>↓ Stahování</span><b>5 000 Mb/s</b></div><div class="tr"><i style="width:100%"></i></div></div>
+            <div class="v3-bar"><div class="row"><span>↑ Odesílání</span><b>5 000 Mb/s</b></div><div class="tr"><i style="width:100%"></i></div></div>
+            <ul><li>Televize s výběrem stanic v ceně</li><li>Home office, velké soubory, hraní</li><li>Instalace zdarma</li></ul>
+            <details class="v3-tc__more"><summary>Více o tarifu</summary><ul><li>Televize s <b>10 stanicemi</b> podle vašeho výběru</li><li>Stejná rychlost nahoru i dolů</li><li>Mesh router Wi-Fi 7 volitelně za 90 Kč měsíčně</li></ul></details>
+            <a class="btn btn-dark" href="/dostupnost/" data-open-lead-modal data-lead-intent="order" data-tariff="Giga 5000 + TV 10 programů" data-tariff-price="880 Kč / měsíc">Chci tento tarif</a>
+          </article>
+        </div>
+        <div class="v3-tnote">
+          <p>Hledáte levnější nebo senior variantu? Připravíme individuální nabídku. Dostupnost vybraného tarifu a technické možnosti zapojení potvrdíme pro přesnou adresu.</p>
+          <a class="v3-link" href="/dostupnost/" data-open-lead-modal data-lead-intent="order" data-tariff="Individuální tarif" data-tariff-price="na míru">Individuální nabídka <span class="v3-arr" aria-hidden="true">→</span></a>
         </div>
         <p class="note">Instalace je u všech tarifů zdarma. Pro pokrytí celé domácnosti signálem lze přidat mesh router Wi-Fi 7 za 90 Kč měsíčně. Uvedené tarify jsou konkrétní možnosti výběru z aktuální nabídky. Dostupnost vybraného tarifu a technické možnosti zapojení potvrdíme pro přesnou adresu.</p>
 
@@ -304,7 +331,7 @@
     </section>
   </div>
 
-  <script src="/assets/main.js?v=r31" defer></script>
+  <script src="/assets/main.js?v=r32" defer></script>
 </body>
 </html>
 

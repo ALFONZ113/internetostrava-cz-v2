@@ -146,7 +146,9 @@ let schemaBlocks = 0;
 const normalize = (value) => decode(value).replace(/\s+/g, " ").trim().toLowerCase();
 
 for (const page of pages) {
-  const visibleQuestions = [...page.html.matchAll(/<summary>([\s\S]*?)<\/summary>/gi)]
+  // Rozbalovací detail tarifu (<details class="v3-tc__more">) není FAQ otázka.
+  const faqHtml = page.html.replace(/<details class="v3-tc__more">[\s\S]*?<\/details>/gi, "");
+  const visibleQuestions = [...faqHtml.matchAll(/<summary>([\s\S]*?)<\/summary>/gi)]
     .map(([, raw]) => normalize(stripTags(raw)));
   const visibleFaq = visibleQuestions.length;
   const schemaQuestions = [];
