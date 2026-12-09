@@ -440,7 +440,7 @@ if (siteHeader) {
    Konverzni vrstva formularu
    ---------------------------------------------------------------------------
    1. Rozepsany formular prezije odchod ze stranky (7 dni, localStorage).
-      Souhlas se zpracovanim se zamerne NEUKLADA - musi byt vzdy aktivni ukon.
+      Odeslani je vzdy aktivni ukon uzivatele (souhlas = veta pod tlacitkem).
    2. E-mail je nepovinny, proto je schovany pod prepinacem. Uzivatel vidi
       dve povinna pole misto tri, coz je hlavni packa na dokonceni formulare.
    3. Telefon se pred odeslanim normalizuje a pri opusteni pole se kontroluje

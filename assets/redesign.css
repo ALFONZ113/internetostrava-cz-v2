@@ -1150,3 +1150,9 @@ input.is-invalid { border-color: var(--rust); box-shadow: 0 0 0 3px rgba(192,97,
 @media (prefers-reduced-motion: reduce) {
   .v3-addr__f::after, .v3-arr { transition: none; }
 }
+
+/* Věta o zpracování údajů místo povinného checkboxu + provozovatel v patičce */
+.consent-note { grid-column: 1/-1; margin: 10px 0 0; font-size: .78rem; line-height: 1.5; color: var(--white-70); }
+.consent-note a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.consent-note a:hover { color: var(--signal); }
+.footer-legal { margin-top: 6px; font-size: .72rem; opacity: .55; }

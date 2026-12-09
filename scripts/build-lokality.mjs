@@ -206,7 +206,7 @@ ${schema(p)}
               <label class="v3-addr__f" for="hero-phone">${ICON.tel}<span><small>Telefon</small><input id="hero-phone" name="telefon" type="tel" autocomplete="tel" placeholder="+420 …" required></span></label>
               <button class="btn btn-primary" type="submit">Ověřit adresu ${ARR}</button>
             </div>
-            <label class="consent"><input type="checkbox" name="souhlas" required> <span>Souhlasím se zpracováním údajů pro vyřízení dotazu podle <a href="/ochrana-udaju/">zásad ochrany údajů</a></span></label>
+            <p class="consent-note">Odesláním souhlasíte se zpracováním údajů pro vyřízení dotazu. <a href="/ochrana-udaju/">Ochrana údajů</a></p>
           </form>
           <div class="v3-checks">
             <span>${ICON.ok}Zdarma a nezávazně</span>
@@ -330,8 +330,8 @@ ${neighbours}
             ${field("address", "adresa", "Ulice a číslo domu", ICON.pin, `autocomplete="street-address" placeholder="${esc(p.addressPlaceholder)}" required`).replace('class="field wide"', 'class="field primary wide"')}
             ${field("phone", "telefon", "Telefon", ICON.tel, 'type="tel" autocomplete="tel" placeholder="+420 ..." required')}
             ${field("email", "email", "E-mail <small>· volitelné</small>", ICON.mail, 'type="email" autocomplete="email" placeholder="vas@email.cz"')}
-            <label class="consent"><input type="checkbox" name="souhlas" required> <span>Souhlasím se zpracováním údajů podle <a href="/ochrana-udaju/">zásad ochrany údajů</a></span></label>
             <button class="btn btn-primary" type="submit" style="grid-column:1/-1">Odeslat nezávazný dotaz ${ARR}</button>
+            <p class="consent-note">Odesláním souhlasíte se zpracováním údajů pro vyřízení dotazu. <a href="/ochrana-udaju/">Ochrana údajů</a></p>
             <div class="form-reassure">${ICON.shield} Nezávazné · Ozveme se do 30 minut</div>
           </div>
         </form>
@@ -345,7 +345,7 @@ ${neighbours}
         <div><h4>Lokality</h4><div class="footer-links">${footerLinks}</div></div>
         <div><h4>Kontakt</h4><div class="footer-links"><a href="${PHONE.tel}">${PHONE.display}</a><a href="mailto:${EMAIL}">${EMAIL}</a><a href="/kontakt/">Napsat nám</a><a href="/poradna/">Poradna</a></div></div>
       </div>
-      <div class="footer-bottom">© 2026 InternetOstrava.cz · obchodní zástupce PODA a.s.</div>
+      <div class="footer-bottom">© 2026 InternetOstrava.cz · obchodní zástupce PODA a.s.</div><div class="footer-legal">Provozovatel: Milan Terč · IČO 75546230</div>
     </div>
   </footer>
 
@@ -371,8 +371,8 @@ ${neighbours}
           ${field("modal-address", "adresa", "Ulice a číslo domu", ICON.pin, `autocomplete="street-address" placeholder="${esc(p.addressPlaceholder)}" required`).replace('class="field wide"', 'class="field primary wide"')}
           ${field("modal-phone", "telefon", "Telefon", ICON.tel, 'type="tel" autocomplete="tel" placeholder="+420 ..." required', false)}
           ${field("modal-email", "email", "E-mail <small>· volitelné</small>", ICON.mail, 'type="email" autocomplete="email" placeholder="vas@email.cz"', false)}
-          <label class="consent"><input type="checkbox" name="souhlas" required> <span>Souhlasím se zpracováním údajů podle <a href="/ochrana-udaju/">zásad ochrany údajů</a></span></label>
           <button class="btn btn-primary" type="submit" style="grid-column:1/-1">Odeslat nezávazný dotaz →</button>
+          <p class="consent-note">Odesláním souhlasíte se zpracováním údajů pro vyřízení dotazu. <a href="/ochrana-udaju/">Ochrana údajů</a></p>
           <div class="form-reassure">${ICON.shield} Nezávazné · Ozveme se do 30 minut</div>
         </div>
       </form>
