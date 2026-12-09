@@ -9,6 +9,7 @@
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/oswald-latin-ext.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/oswald-latin.woff2" crossorigin>
   <link rel="stylesheet" href="/assets/redesign.css?v=r32">
+  <link rel="stylesheet" href="/assets/v4.css?v=r32">
   <meta property="og:title" content="PODA internet Ostrava-Poruba | Dostupnost podle adresy">
   <meta property="og:description" content="PODA internet v Porubě od 300 Kč/měs. první rok. Ověření podle přesné adresy, odpověď do 30 minut.">
   <meta property="og:type" content="website">
@@ -241,7 +242,8 @@
   <meta name="gtm-id" content="">
   <script src="/assets/analytics.js?v=r32" defer></script>
 </head>
-<body class="home-redesign loc-v3">
+<body class="home-redesign loc-v3 v4">
+  <div class="v4-progress" aria-hidden="true"></div>
   <header class="site-header">
     <div class="wrap nav">
       <a class="logo logo-combo" href="/" aria-label="Internet Ostrava domů"><img class="logo-favicon" src="/assets/icon-192x192.png?v=logo-original-3" alt="" aria-hidden="true"><span class="logo-text"><span>INTERNET</span><strong>OSTRAVA<small>.CZ</small></strong></span></a>
@@ -259,117 +261,112 @@
     </div>
   </header>
   <main>
-  <div class="city-marquee" aria-hidden="true">
-    <div class="city-marquee-track">
-      <div class="city-marquee-group">
-        <span><i>&bull;</i> Ověření adresy zdarma</span>
-        <span><i>&bull;</i> Odpověď do 30 minut</span>
-        <span><i>&bull;</i> Nezávazná poptávka</span>
-        <span><i>&bull;</i> Optika i bez optiky &ndash; podle domu</span>
-        <span><i>&bull;</i> Bez skrytých poplatků za ověření</span>
-        <span><i>&bull;</i> Telefon 777 425 230</span>
+    <div class="city-marquee" hidden></div>
+    <!-- 1 HERO: adresa v první obrazovce -->
+    <section class="v4-hero v4-hero--loc" aria-labelledby="loc-title">
+      <div class="v4-hero__media">
+        <img src="/assets/loc-poruba.webp" alt="Ostrava-Poruba – městská část Ostravy" width="1600" height="900" fetchpriority="high">
+        <svg class="v4-fibers" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs><linearGradient id="v4-fiber-grad" x1="0" x2="1"><stop offset="0" stop-color="#3d8ad9"/><stop offset="1" stop-color="#f5b800"/></linearGradient></defs>
+          <path class="base" d="M-40 780 C 360 760, 700 640, 1060 520"/>
+          <path class="base" d="M1480 860 C 1300 720, 1180 600, 1060 520"/>
+          <path class="pulse" d="M-40 780 C 360 760, 700 640, 1060 520"/>
+          <path class="pulse d2" d="M1480 860 C 1300 720, 1180 600, 1060 520"/>
+          <circle class="node" cx="1060" cy="520" r="5"/>
+        </svg>
       </div>
-      <div class="city-marquee-group"></div>
-    </div>
-  </div>
-    <!-- HERO: adresa rovnou v první obrazovce -->
-    <section class="v3-hero" aria-labelledby="loc-title">
-      <img class="v3-hero__bg" src="/assets/loc-poruba.webp" alt="Ostrava-Poruba – městská část Ostravy" width="1600" height="900" fetchpriority="high">
-      <div class="wrap v3-hero__in">
+      <div class="wrap v4-hero__grid">
         <div>
-          <div class="breadcrumbs"><a href="/">Domů</a> / Poruba</div>
-          <span class="eyebrow">Městský obvod Poruba</span>
-          <h1 id="loc-title">PODA internet v Porubě <span>podle vašeho domu.</span></h1>
-          <p class="lead">Poruba má bytové domy, rodinné domy i domácnosti s různými nároky. Proto ověřujeme dostupnost podle přesné adresy, ne podle názvu městské části.</p>
-          <form class="v3-hero__form" name="overeni-hero-internet-ostrava-poruba" action="/api/leads" method="post" data-lead-form>
+          <div class="breadcrumbs" data-hero style="--i:0"><a href="/">Domů</a> / Poruba</div>
+          <p class="v4-eyebrow" data-hero style="--i:0"><i class="v4-live" aria-hidden="true"></i>Městský obvod Poruba</p>
+          <h1 class="v4-h1 v4-h1--loc" id="loc-title"><span class="ln" style="--i:0"><span>PODA internet v&nbsp;Porubě</span></span> <span class="ln ln--blue" style="--i:1"><span>podle vašeho domu.</span></span></h1>
+          <div class="v4-offer" data-hero style="--i:1">
+            <p class="v4-price"><b>300&nbsp;Kč</b><small>měsíčně</small></p>
+            <p class="v4-offer__terms">prvních 12 měsíců<span>2Giga s televizí Basic. Ověříme, co je zavedené u vás.</span></p>
+          </div>
+          <form class="v4-addr" name="overeni-hero-internet-ostrava-poruba" action="/api/leads" method="post" data-lead-form data-hero style="--i:2">
             <input type="hidden" name="lead_type" value="availability">
             <input type="hidden" name="poznamka" value="Lokalita: Ostrava-Poruba">
             <div class="field hp-field" aria-hidden="true"><label for="hero-website">Web</label><input id="hero-website" name="website" tabindex="-1" autocomplete="off"></div>
-            <div class="v3-addr">
-              <label class="v3-addr__f" for="hero-address"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.686-6-10a6 6 0 0 1 12 0c0 4.314-6 10-6 10Z"/><circle cx="12" cy="11" r="2.5"/></svg><span><small>Ulice a číslo domu</small><input id="hero-address" name="adresa" autocomplete="street-address" placeholder="Např. Hlavní třída 123" required></span></label>
-              <label class="v3-addr__f" for="hero-phone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8.1 9.5a16 16 0 0 0 6 6l1.1-1.1a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2Z"/></svg><span><small>Telefon</small><input id="hero-phone" name="telefon" type="tel" autocomplete="tel" placeholder="+420 …" required></span></label>
-              <button class="btn btn-primary" type="submit">Ověřit adresu <span class="v3-arr" aria-hidden="true">→</span></button>
+            <div class="v4-addr__row">
+              <label class="v4-f" for="hero-address"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.7-6-10a6 6 0 0 1 12 0c0 4.3-6 10-6 10Z"/><circle cx="12" cy="11" r="2.5"/></svg><span><small>Ulice a číslo domu v Porubě</small><input id="hero-address" name="adresa" autocomplete="street-address" placeholder="Např. Hlavní třída 123" required></span></label>
+              <label class="v4-f" for="hero-phone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8.1 9.5a16 16 0 0 0 6 6l1.1-1.1a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2Z"/></svg><span><small>Telefon</small><input id="hero-phone" name="telefon" type="tel" autocomplete="tel" placeholder="+420 …" required></span></label>
+              <button class="btn btn-primary v4-shine" type="submit">Ověřit adresu →</button>
             </div>
-            <label class="consent"><input type="checkbox" name="souhlas" required> <span>Souhlasím se zpracováním údajů pro vyřízení dotazu podle <a href="/ochrana-udaju/">zásad ochrany údajů</a></span></label>
+            <p class="v4-consent">Odesláním souhlasíte se zpracováním údajů pro vyřízení dotazu. <a href="/ochrana-udaju/">Ochrana údajů</a></p>
           </form>
-          <div class="v3-checks">
-            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Zdarma a nezávazně</span>
-            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Ozve se člověk do 30 minut</span>
-            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Rozhoduje dům, ne čtvrť</span>
-          </div>
+          <ul class="v4-ticks" data-hero style="--i:3">
+            <li>Zdarma a nezávazně</li>
+            <li>Ozve se člověk do 30 minut</li>
+            <li>Rozhoduje dům, ne čtvrť</li>
+          </ul>
         </div>
-        <aside class="v3-spec" aria-label="Poruba v kostce">
-          <div class="v3-spec__lab">Poruba v kostce</div>
-          <dl class="v3-facts"><div><dt>Obvod</dt><dd>Poruba</dd></div><div><dt>Zástavba</dt><dd>sorela kolem Hlavní třídy, panelové stavební obvody, rodinné domy na okrajích</dd></div><div><dt>Rozhoduje</dt><dd>stavební obvod, stáří domu a vnitřní rozvody</dd></div><div><dt>Cena</dt><dd>od <b>300 Kč</b> měsíčně, prvních 12 měsíců</dd></div><div><dt>Odpověď</dt><dd>do 30 minut v pracovní dny</dd></div></dl>
+        <aside class="v4-gauge v4-gauge--facts" aria-label="Poruba v kostce" data-hero style="--i:4">
+          <div class="v4-gauge__lab">Poruba v kostce</div>
+          <dl class="v4-kv">
+            <div><dt>Zástavba</dt><dd>sorela kolem Hlavní třídy, panelové stavební obvody, rodinné domy na okrajích</dd></div>
+            <div><dt>Rozhoduje</dt><dd>stavební obvod, stáří domu a vnitřní rozvody</dd></div>
+            <div><dt>Cena</dt><dd>od <b>300 Kč</b> měsíčně, prvních 12 měsíců</dd></div>
+            <div><dt>Odpověď</dt><dd>do 30 minut v pracovní dny</dd></div>
+          </dl>
         </aside>
       </div>
-      <div class="v3-sigline" aria-hidden="true"></div>
     </section>
 
-    <!-- 01 OBSAH O ZÁSTAVBĚ -->
-    <section class="v3-sec v3-paper">
+    <!-- 2 RYCHLÁ ODPOVĚĎ -->
+    <section class="v4-sec" style="padding-block:clamp(40px,6vw,72px)">
       <div class="wrap">
-        <div class="v3-secno"><b>01 / Poruba</b><div class="v3-sigline" aria-hidden="true"></div></div>
-        <div class="v3-body">
-          <div class="prose">
-            <p class="v3-updated"><i class="v3-node" aria-hidden="true"></i><span>Aktualizováno <time datetime="2026-11-07">7. 11. 2026</time> · připravil Milan Terč, místní zástupce pro Ostravu</span></p>
-            <div class="answer-box">
-              <p><strong>Rychlá odpověď:</strong> Poruba se stavěla po etapách a každý stavební obvod má jinou zástavbu – zděné domy sorely kolem Hlavní třídy, panelové bloky ve vyšších obvodech a rodinné domy na okrajích. Možnosti připojení se proto liší dům od domu a potvrzují se pro konkrétní adresu, ne pro celou Porubu. Ceny začínají na 300 Kč měsíčně na prvních 12 měsíců.</p>
-            </div>
-            <h2>Je u vás v Porubě internet dostupný?</h2>
-            <p>Pro dotazy PODA Poruba, internet Poruba nebo internet Ostrava-Poruba je nejdůležitější přesná adresa. Poruba není jedna technická zóna: rozhoduje konkrétní dům, typ objektu a to, jak je k němu síť fyzicky dovedena. Napište nám ulici a číslo domu a ozveme se s tím, co na vaší adrese skutečně připadá v úvahu.</p>
-            <h2>Zástavba Poruby: od sorely po rodinné domy</h2>
-            <p>Poruba se mezi ostravskými obvody odlišuje tím, jak čitelně je v ní vidět postup výstavby. Nejstarší část kolem Hlavní třídy tvoří zděné bloky z 50. let ve stylu sorely, jejichž symbolem je Oblouk. Další stavební obvody přibývaly postupně a s nimi i panelová výstavba několika generací. Na okrajích obvodu, směrem ke Krásnému Poli a Plesné, pak převažují rodinné domy se zahradami.</p>
-            <p>Pro připojení z toho plyne praktický rozdíl. U zděných i panelových bytových domů rozhoduje technické řešení celého objektu: jednou přivedený kabel obslouží desítky bytů a zapojení jednotlivé domácnosti je pak otázkou vnitřního rozvodu. U rodinného domu naopak záleží na tom, zda síť vede přímo vaší ulicí a jak lze udělat přípojku na pozemek. Dvě adresy pár set metrů od sebe – třeba byt u Alšova náměstí a dům na okraji obvodu – proto mohou mít odlišné možnosti.</p>
-            <h2>Stavební obvody: proč se Poruba nedá posuzovat jako celek</h2>
-            <p>Členění Poruby na stavební obvody není jen adresní zvyklost. Napovídá i to, z jaké doby dům pochází a jak vypadají jeho vnitřní rozvody. Okolí Hlavní třídy, Alšova náměstí, Duhy nebo Vozovny má jiný charakter než vyšší obvody s panelovými bloky či okolí kampusu VŠB-TUO na ulici 17. listopadu. Podél Opavské se navíc bytová zástavba mísí s občanskou vybaveností a obchodními objekty.</p>
-            <p>Zkušenost souseda z jiného stavebního obvodu proto o vaší adrese mnoho neříká. Informaci, která má hodnotu, dostanete až tehdy, když se ověří konkrétní číslo domu.</p>
-            <div class="checklist">
-              <div class="label">Co ovlivňuje výsledek v Porubě</div>
-              <ul>
-                <li><strong>Typ domu</strong> – zděný dům sorely, panelový blok i rodinný dům se připojují jinak.</li>
-                <li><strong>Přípojka do budovy</strong> – už zavedená, nebo teprve k vybudování.</li>
-                <li><strong>Stav vnitřních rozvodů</strong> – u starších domů je potřeba je posoudit.</li>
-                <li><strong>Souhlas SVJ nebo vlastníka</strong> – u bytových domů běžný krok.</li>
-                <li><strong>Trasa sítě v ulici</strong> – u rodinných domů na okrajích Poruby rozhoduje nejvíc.</li>
-                <li><strong>Přesná adresa</strong> – včetně čísla vchodu, pokud jich má dům víc.</li>
-              </ul>
-            </div>
-            <h2>Byt v bytovém domě: jak zavedení probíhá</h2>
-            <p>Když je bytový dům už připojený, bývá zapojení domácnosti ta jednodušší část. Signál se k bytům vede po stoupačkách a řeší se hlavně termín technika a umístění zásuvky. Pokud přípojka v domě zatím není, přibývá krok navíc: souhlas SVJ nebo správce objektu a dohoda na trase kabelu ve společných prostorách. To není překážka, jen to posouvá termín – projednání ve výboru SVJ obvykle trvá déle než samotná montáž.</p>
-            <p>Praktické je zjistit dopředu, kdo za dům jedná: předseda SVJ, správcovská firma, nebo u nájemních bytů majitel domu. Pokud tuto informaci máte, napište ji do poznámky ve formuláři; ušetří to jedno kolo dotazů. Když řešíte spíš kvalitu signálu než samotnou přípojku, může pomoci text o tom, <a href="/poradna/slaba-wifi-v-panelaku/">proč bývá wifi v paneláku slabá</a>.</p>
-            <h2>Rodinný dům na okraji Poruby</h2>
-            <p>U rodinných domů na okrajích obvodu rozhoduje především to, kudy síť vede a jak daleko je od vašeho pozemku. Řeší se trasa přípojky, způsob uložení kabelu a prostup do domu. V řadové zástavbě bývá situace přímočařejší než u samostatně stojícího domu na konci slepé ulice. Proto u rodinných domů nikdy neodpovídáme podle čtvrti – rozdíl může být i mezi dvěma domy v jedné ulici.</p>
-            <h2>Studentské bydlení a podnájmy u kampusu</h2>
-            <p>V okolí kampusu VŠB-TUO a ulice 17. listopadu je hodně bytů pronajímaných. Tam je dobré vědět dvě věci: připojení do bytu zřizuje vlastník, případně nájemce s jeho souhlasem, a délka smlouvy by měla odpovídat tomu, jak dlouho v bytě zůstanete. Pokud řešíte podnájem, uveďte to do poznámky – projdeme, která varianta v takové situaci dává smysl.</p>
-            <h2>Optika, nebo bezdrát</h2>
-            <p>V husté porubské zástavbě bývá obvyklejší připojení kabelem přivedeným do domu, na okrajích obvodu se častěji objevuje i bezdrátová varianta. Kabelové připojení má stabilnější odezvu a nezávisí na počasí ani na počtu domácností připojených k jednomu vysílači; bezdrát zase dosáhne i tam, kam kabel zatím nevede. Podrobné srovnání obou technologií najdete v článku <a href="/poradna/optika-vs-bezdratovy-internet/">optika proti bezdrátovému internetu</a>.</p>
-            <h2>Přechod od současného poskytovatele</h2>
-            <p>Změna poskytovatele se v Porubě řeší stejně jako jinde a nejčastější obavu – že zůstanete pár dní bez internetu – lze ošetřit pořadím kroků. Nejdřív se ověří dostupnost na adrese, potom se domluví termín zapojení a až podle něj se podává výpověď u stávajícího poskytovatele. Hlídejte si výpovědní lhůtu i případný závazek ve smlouvě a počítejte s vrácením pronajatého modemu nebo routeru. Co se před přechodem řeší nejčastěji, shrnují <a href="/poradna/caste-otazky-pred-zmenou-poskytovatele/">časté otázky před změnou poskytovatele</a>.</p>
-            <h2>Kdy dává rychlejší tarif smysl</h2>
-            <p>Vyšší rychlost ocení domácnosti, kde běží více zařízení současně: notebooky, telefony, televize, práce z domu, videohovory, streamování nebo pravidelné nahrávání větších souborů. Ve větším bytě v panelovém domě bývá ale limitem spíš wifi než samotná přípojka, takže se vyplatí probrat i umístění routeru. Kolik rychlosti má smysl řešit, rozebírá text o tom, <a href="/poradna/jaka-rychlost-internetu-pro-domacnost/">jakou rychlost domácnost potřebuje</a>.</p>
-            <p>Vedle samostatného internetu lze na dostupných adresách řešit i kombinaci s televizí. Přehled variant najdete na stránce <a href="/tarify/">tarify internetu</a>; konkrétní nabídku pro vaši adresu potvrdíme až po ověření dostupnosti.</p>
-            <p>Podrobně celý postup ověření popisuje <a href="/poradna/dostupnost-optickeho-internetu-ostrava/">průvodce ověřením optického internetu v Ostravě</a>.</p>
-            <h2>Sousední části: Pustkovec, Třebovice a Svinov</h2>
-            <p>Na Porubu bezprostředně navazují menší lokality s jiným charakterem zástavby. <a href="/internet-pustkovec/">Pustkovec</a> je klidná rodinná zástavba hned u kampusu, <a href="/internet-trebovice/">Třebovice</a> jsou rezidenční část se zámeckým parkem a <a href="/internet-svinov/">Svinov</a> je dopravní uzel, kde se rodinné domy střídají s nižšími bytovkami. Pokud máte adresu v některé z nich, začněte rovnou u příslušné stránky – postup ověření je stejný.</p>
-          </div>
-          <aside class="v3-side">
-            <div class="v3-call"><small>Raději zavoláte?</small><a href="tel:+420777425230">777 425 230</a><span>V pracovní dny. Večer a o víkendu se ozveme další pracovní den ráno.</span></div>
-            <a class="btn btn-primary" href="#overeni" data-open-lead-modal>Ověřit adresu v Porubě <span class="v3-arr" aria-hidden="true">→</span></a>
-          </aside>
+        <p class="v3-updated v4-updated" data-rv><i class="v3-node" aria-hidden="true"></i><span>Aktualizováno <time datetime="2026-11-07">7. 11. 2026</time> · připravil Milan Terč, místní zástupce pro Ostravu</span></p>
+        <div class="v4-answer" data-rv>
+          <p><strong>Rychlá odpověď:</strong> Poruba se stavěla po etapách a každý stavební obvod má jinou zástavbu – zděné domy sorely kolem Hlavní třídy, panelové bloky ve vyšších obvodech a rodinné domy na okrajích. Možnosti připojení se proto liší dům od domu a potvrzují se pro konkrétní adresu, ne pro celou Porubu. Ceny začínají na 300 Kč měsíčně na prvních 12 měsíců.</p>
         </div>
       </div>
     </section>
 
-    <!-- 02 TARIFY A CENY -->
-    <section class="v3-sec v3-conc" id="tarify">
+    <!-- 3 JAKÝ JE VÁŠ DŮM -->
+    <section class="v4-sec v4-sec--paper">
       <div class="wrap">
-        <div class="v3-secno"><b>02 / Tarify a ceny</b><div class="v3-sigline" aria-hidden="true"></div></div>
-        <div class="v3-head">
-          <h2 class="v3-h2">Kolik stojí internet v Porubě.</h2>
-          <p class="lead">Ceny jsou stejné pro byt v sorele, panelák i rodinný dům. Liší se jen to, co jde u konkrétní adresy zapojit.</p>
+        <div class="v4-head" data-rv>
+          <p class="v4-kicker">Váš dům v Porubě</p>
+          <h2 class="v4-h2">Jak se u vás <em>zapojuje?</em></h2>
         </div>
-        <div class="v3-tariffs">
+        <div class="v4-house" data-tabs>
+          <div class="v4-house__tabs" role="tablist" aria-label="Typ bydlení">
+            <button type="button" role="tab" id="t-byt" aria-controls="p-byt" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M9 15h1M14 15h1M11 21v-3h2v3"/></svg>Byt v bytovém domě</button>
+            <button type="button" role="tab" id="t-rd" aria-controls="p-rd" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>Rodinný dům na okraji</button>
+            <button type="button" role="tab" id="t-pod" aria-controls="p-pod" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9 12 4l10 5-10 5Z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg>Podnájem u kampusu</button>
+          </div>
+          <div class="v4-house__panel" role="tabpanel" id="p-byt" aria-labelledby="t-byt">
+            <h3>Sorela i panelák</h3>
+            <p>Jeden kabel do domu obslouží desítky bytů. Když je dům připojený, řeší se hlavně termín technika.</p>
+            <ul><li>Přípojka v domě: už je, nebo se zavede</li><li>Bez přípojky: souhlas SVJ nebo majitele</li><li>Napište i číslo vchodu</li></ul>
+            <a class="btn btn-primary" href="#overeni" data-open-lead-modal>Ověřit můj byt →</a>
+          </div>
+          <div class="v4-house__panel" role="tabpanel" id="p-rd" aria-labelledby="t-rd" hidden>
+            <h3>Směr Krásné Pole a Plesná</h3>
+            <p>Rozhoduje, kudy vede síť a jak daleko je od pozemku. Rozdíl může být i mezi sousedními ulicemi.</p>
+            <ul><li>Trasa přípojky a uložení kabelu</li><li>Prostup do domu</li><li>Řadová zástavba bývá jednodušší</li></ul>
+            <a class="btn btn-primary" href="#overeni" data-open-lead-modal>Ověřit můj dům →</a>
+          </div>
+          <div class="v4-house__panel" role="tabpanel" id="p-pod" aria-labelledby="t-pod" hidden>
+            <h3>U VŠB a 17. listopadu</h3>
+            <p>Připojení zřizuje vlastník bytu, případně nájemce s jeho souhlasem. Napište do poznámky, že jde o podnájem.</p>
+            <ul><li>Souhlas vlastníka bytu</li><li>Varianta podle délky nájmu</li></ul>
+            <a class="btn btn-primary" href="#overeni" data-open-lead-modal>Ověřit podnájem →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 TARIFY -->
+    <section class="v4-sec v4-tariffs" id="tarify">
+      <div class="wrap">
+        <div class="v4-head" data-rv>
+          <p class="v4-kicker">Tarify a ceny</p>
+          <h2 class="v4-h2">Kolik stojí internet <em>v Porubě.</em></h2>
+          <p>Ceny jsou stejné pro byt v sorele, panelák i rodinný dům. Liší se jen to, co jde u konkrétní adresy zapojit.</p>
+        </div>
+        <div class="v4-tgrid v3-tariffs">
           <article class="v3-tc is-ft">
             <span class="v3-tc__tag">Oblíbená</span>
             <h3>2Giga</h3>
@@ -407,40 +404,77 @@
             <a class="btn btn-dark" href="#overeni" data-open-lead-modal data-lead-intent="order" data-tariff="5Giga" data-tariff-price="790 Kč / měsíc">Chci tento tarif</a>
           </article>
         </div>
-        <div class="v3-tnote">
-          <p>Ceny jsou měsíční a stejné v celé Ostravě. Zda jde vybraný tarif zapojit u vašeho domu, potvrdíme podle přesné adresy.</p>
-          <a class="v3-link" href="#overeni" data-open-lead-modal data-lead-intent="order" data-tariff="Individuální tarif" data-tariff-price="na míru">Levnější nebo senior varianta <span class="v3-arr" aria-hidden="true">→</span></a>
-        </div>
+        <div class="v4-dots" aria-hidden="true"></div>
+        <p class="v4-tnote">Ceny jsou měsíční a stejné v celé Ostravě. <a href="#overeni" data-open-lead-modal data-lead-intent="order" data-tariff="Individuální tarif" data-tariff-price="na míru">Levnější nebo senior varianta →</a></p>
       </div>
     </section>
 
-    <!-- 03 JAK OVĚŘENÍ PROBÍHÁ -->
-    <section class="v3-sec v3-paper">
+    <!-- 5 KROKY -->
+    <section class="v4-sec v4-sec--paper">
       <div class="wrap">
-        <div class="v3-secno"><b>03 / Jak ověření probíhá</b><div class="v3-sigline" aria-hidden="true"></div></div>
-        <ol class="v3-steps">
-          <li class="v3-step"><div class="v3-step__k">01</div><h3>Pošlete adresu</h3><p>Ulice, číslo domu a telefon. U bytového domu napište i vchod.</p><span class="v3-tag">Zdarma</span></li>
-          <li class="v3-step"><div class="v3-step__k">02</div><h3>Ověříme váš dům</h3><p>Zjistíme, co je zavedené přímo u vás – přípojku, rozvod a dostupné tarify.</p><span class="v3-tag">Pracovní dny</span></li>
-          <li class="v3-step"><div class="v3-step__k">03</div><h3>Zavoláme do 30 minut</h3><p>Řekneme cenu i to, co u vás nejde. Rozhodnete se v klidu, nezávazně.</p><span class="v3-tag">Bez závazku</span></li>
-        </ol>
-        <div class="v3-send">
-          <b>Co poslat</b>
-          <span><i class="v3-node" aria-hidden="true"></i>ulici a číslo domu</span>
-          <span><i class="v3-node" aria-hidden="true"></i>telefon</span>
-          <span><i class="v3-node" aria-hidden="true"></i>jen internet, nebo i televizi</span>
-          <span><i class="v3-node" aria-hidden="true"></i>poznámku k domácnosti</span>
+        <div class="v4-head" data-rv>
+          <p class="v4-kicker">Jak ověření probíhá</p>
+          <h2 class="v4-h2">Tři kroky. <em>Bez závazku.</em></h2>
         </div>
+        <ol class="v4-steps">
+          <li class="v4-step" data-rv style="--i:0"><span class="v4-step__n">1</span><h3>Pošlete adresu</h3><p>Ulice, číslo domu a telefon. U bytového domu napište i vchod.</p></li>
+          <li class="v4-step" data-rv style="--i:1"><span class="v4-step__n">2</span><h3>Ověříme váš dům</h3><p>Zjistíme, co je zavedené přímo u vás – přípojku, rozvod a dostupné tarify.</p></li>
+          <li class="v4-step" data-rv style="--i:2"><span class="v4-step__n">3</span><h3>Zavoláme do 30 minut</h3><p>Řekneme cenu i to, co u vás nejde. Rozhodnete se v klidu, nezávazně.</p></li>
+        </ol>
+        <details class="v4-more">
+          <summary class="v4-more__sum">Průvodce: internet v Porubě podrobně</summary>
+          <div class="v4-more__body prose">
+
+            <h2>Je u vás v Porubě internet dostupný?</h2>
+            <p>Pro dotazy PODA Poruba, internet Poruba nebo internet Ostrava-Poruba je nejdůležitější přesná adresa. Poruba není jedna technická zóna: rozhoduje konkrétní dům, typ objektu a to, jak je k němu síť fyzicky dovedena. Napište nám ulici a číslo domu a ozveme se s tím, co na vaší adrese skutečně připadá v úvahu.</p>
+            <h2>Zástavba Poruby: od sorely po rodinné domy</h2>
+            <p>Poruba se mezi ostravskými obvody odlišuje tím, jak čitelně je v ní vidět postup výstavby. Nejstarší část kolem Hlavní třídy tvoří zděné bloky z 50. let ve stylu sorely, jejichž symbolem je Oblouk. Další stavební obvody přibývaly postupně a s nimi i panelová výstavba několika generací. Na okrajích obvodu, směrem ke Krásnému Poli a Plesné, pak převažují rodinné domy se zahradami.</p>
+            <p>Pro připojení z toho plyne praktický rozdíl. U zděných i panelových bytových domů rozhoduje technické řešení celého objektu: jednou přivedený kabel obslouží desítky bytů a zapojení jednotlivé domácnosti je pak otázkou vnitřního rozvodu. U rodinného domu naopak záleží na tom, zda síť vede přímo vaší ulicí a jak lze udělat přípojku na pozemek. Dvě adresy pár set metrů od sebe – třeba byt u Alšova náměstí a dům na okraji obvodu – proto mohou mít odlišné možnosti.</p>
+            <h2>Stavební obvody: proč se Poruba nedá posuzovat jako celek</h2>
+            <p>Členění Poruby na stavební obvody není jen adresní zvyklost. Napovídá i to, z jaké doby dům pochází a jak vypadají jeho vnitřní rozvody. Okolí Hlavní třídy, Alšova náměstí, Duhy nebo Vozovny má jiný charakter než vyšší obvody s panelovými bloky či okolí kampusu VŠB-TUO na ulici 17. listopadu. Podél Opavské se navíc bytová zástavba mísí s občanskou vybaveností a obchodními objekty.</p>
+            <p>Zkušenost souseda z jiného stavebního obvodu proto o vaší adrese mnoho neříká. Informaci, která má hodnotu, dostanete až tehdy, když se ověří konkrétní číslo domu.</p>
+            <div class="checklist">
+              <div class="label">Co ovlivňuje výsledek v Porubě</div>
+              <ul>
+                <li><strong>Typ domu</strong> – zděný dům sorely, panelový blok i rodinný dům se připojují jinak.</li>
+                <li><strong>Přípojka do budovy</strong> – už zavedená, nebo teprve k vybudování.</li>
+                <li><strong>Stav vnitřních rozvodů</strong> – u starších domů je potřeba je posoudit.</li>
+                <li><strong>Souhlas SVJ nebo vlastníka</strong> – u bytových domů běžný krok.</li>
+                <li><strong>Trasa sítě v ulici</strong> – u rodinných domů na okrajích Poruby rozhoduje nejvíc.</li>
+                <li><strong>Přesná adresa</strong> – včetně čísla vchodu, pokud jich má dům víc.</li>
+              </ul>
+            </div>
+            <h2>Byt v bytovém domě: jak zavedení probíhá</h2>
+            <p>Když je bytový dům už připojený, bývá zapojení domácnosti ta jednodušší část. Signál se k bytům vede po stoupačkách a řeší se hlavně termín technika a umístění zásuvky. Pokud přípojka v domě zatím není, přibývá krok navíc: souhlas SVJ nebo správce objektu a dohoda na trase kabelu ve společných prostorách. To není překážka, jen to posouvá termín – projednání ve výboru SVJ obvykle trvá déle než samotná montáž.</p>
+            <p>Praktické je zjistit dopředu, kdo za dům jedná: předseda SVJ, správcovská firma, nebo u nájemních bytů majitel domu. Pokud tuto informaci máte, napište ji do poznámky ve formuláři; ušetří to jedno kolo dotazů. Když řešíte spíš kvalitu signálu než samotnou přípojku, může pomoci text o tom, <a href="/poradna/slaba-wifi-v-panelaku/">proč bývá wifi v paneláku slabá</a>.</p>
+            <h2>Rodinný dům na okraji Poruby</h2>
+            <p>U rodinných domů na okrajích obvodu rozhoduje především to, kudy síť vede a jak daleko je od vašeho pozemku. Řeší se trasa přípojky, způsob uložení kabelu a prostup do domu. V řadové zástavbě bývá situace přímočařejší než u samostatně stojícího domu na konci slepé ulice. Proto u rodinných domů nikdy neodpovídáme podle čtvrti – rozdíl může být i mezi dvěma domy v jedné ulici.</p>
+            <h2>Studentské bydlení a podnájmy u kampusu</h2>
+            <p>V okolí kampusu VŠB-TUO a ulice 17. listopadu je hodně bytů pronajímaných. Tam je dobré vědět dvě věci: připojení do bytu zřizuje vlastník, případně nájemce s jeho souhlasem, a délka smlouvy by měla odpovídat tomu, jak dlouho v bytě zůstanete. Pokud řešíte podnájem, uveďte to do poznámky – projdeme, která varianta v takové situaci dává smysl.</p>
+            <h2>Optika, nebo bezdrát</h2>
+            <p>V husté porubské zástavbě bývá obvyklejší připojení kabelem přivedeným do domu, na okrajích obvodu se častěji objevuje i bezdrátová varianta. Kabelové připojení má stabilnější odezvu a nezávisí na počasí ani na počtu domácností připojených k jednomu vysílači; bezdrát zase dosáhne i tam, kam kabel zatím nevede. Podrobné srovnání obou technologií najdete v článku <a href="/poradna/optika-vs-bezdratovy-internet/">optika proti bezdrátovému internetu</a>.</p>
+            <h2>Přechod od současného poskytovatele</h2>
+            <p>Změna poskytovatele se v Porubě řeší stejně jako jinde a nejčastější obavu – že zůstanete pár dní bez internetu – lze ošetřit pořadím kroků. Nejdřív se ověří dostupnost na adrese, potom se domluví termín zapojení a až podle něj se podává výpověď u stávajícího poskytovatele. Hlídejte si výpovědní lhůtu i případný závazek ve smlouvě a počítejte s vrácením pronajatého modemu nebo routeru. Co se před přechodem řeší nejčastěji, shrnují <a href="/poradna/caste-otazky-pred-zmenou-poskytovatele/">časté otázky před změnou poskytovatele</a>.</p>
+            <h2>Kdy dává rychlejší tarif smysl</h2>
+            <p>Vyšší rychlost ocení domácnosti, kde běží více zařízení současně: notebooky, telefony, televize, práce z domu, videohovory, streamování nebo pravidelné nahrávání větších souborů. Ve větším bytě v panelovém domě bývá ale limitem spíš wifi než samotná přípojka, takže se vyplatí probrat i umístění routeru. Kolik rychlosti má smysl řešit, rozebírá text o tom, <a href="/poradna/jaka-rychlost-internetu-pro-domacnost/">jakou rychlost domácnost potřebuje</a>.</p>
+            <p>Vedle samostatného internetu lze na dostupných adresách řešit i kombinaci s televizí. Přehled variant najdete na stránce <a href="/tarify/">tarify internetu</a>; konkrétní nabídku pro vaši adresu potvrdíme až po ověření dostupnosti.</p>
+            <p>Podrobně celý postup ověření popisuje <a href="/poradna/dostupnost-optickeho-internetu-ostrava/">průvodce ověřením optického internetu v Ostravě</a>.</p>
+            <h2>Sousední části: Pustkovec, Třebovice a Svinov</h2>
+            <p>Na Porubu bezprostředně navazují menší lokality s jiným charakterem zástavby. <a href="/internet-pustkovec/">Pustkovec</a> je klidná rodinná zástavba hned u kampusu, <a href="/internet-trebovice/">Třebovice</a> jsou rezidenční část se zámeckým parkem a <a href="/internet-svinov/">Svinov</a> je dopravní uzel, kde se rodinné domy střídají s nižšími bytovkami. Pokud máte adresu v některé z nich, začněte rovnou u příslušné stránky – postup ověření je stejný.</p>
+          </div>
+        </details>
       </div>
     </section>
 
-    <!-- 04 FAQ -->
-    <section class="v3-sec v3-conc" id="faq">
-      <div class="wrap v3-faq">
-        <div>
-          <div class="v3-secno"><b>04 / Časté dotazy</b><div class="v3-sigline" aria-hidden="true"></div></div>
-          <h2 class="v3-h2">Časté dotazy pro Porubu.</h2>
+    <!-- 6 FAQ -->
+    <section class="v4-sec v4-sec--paper" id="faq" style="padding-top:0">
+      <div class="wrap v4-faq">
+        <div class="v4-head" data-rv>
+          <p class="v4-kicker">Časté dotazy</p>
+          <h2 class="v4-h2">Časté dotazy <em>pro Porubu.</em></h2>
+          <div class="v4-call v4-call--ink"><small>Raději zavoláte?</small><a href="tel:+420777425230">777 425 230</a></div>
         </div>
-        <div class="v3-acc">
+        <div class="v4-acc">
           <details open><summary>Jak ověřím PODA internet v Porubě?<span aria-hidden="true"></span></summary><p>Pošlete přesnou adresu v Ostravě-Porubě, ideálně ulici, číslo domu a telefon. Možnosti se ověřují podle konkrétního domu.</p></details>
           <details><summary>Kolik stojí internet v Porubě?<span aria-hidden="true"></span></summary><p>Prvních 12 měsíců 300 Kč za 2Giga s televizí Basic (poté 560 Kč) nebo 440 Kč za 2Gb + TV Mých 10 (poté 650 Kč). Samostatný 5Giga stojí 790 Kč, s televizí Mých 10 880 Kč měsíčně. Ceny jsou stejné v celé Ostravě, u vašeho domu v Porubě potvrdíme, který tarif jde zapojit.</p></details>
           <details><summary>Stačí napsat jen Ostrava-Poruba?<span aria-hidden="true"></span></summary><p>Nestačí. Pro ověření dostupnosti je důležitá přesná adresa, protože sousední domy mohou mít odlišné možnosti připojení.</p></details>
@@ -458,37 +492,31 @@
       </div>
     </section>
 
-    <!-- 05 OKOLÍ -->
-    <section class="v3-sec v3-paper">
+    <!-- 7 OKOLÍ -->
+    <section class="v4-sec" style="padding-bottom:0">
       <div class="wrap">
-        <div class="v3-secno"><b>05 / Okolí</b><div class="v3-sigline" aria-hidden="true"></div></div>
-        <div class="v3-head">
-          <h2 class="v3-h2">Okolí Poruby.</h2>
-          <p class="lead">Každá část má vlastní průvodce se zástavbou a tím, co u ní rozhoduje. Dostupnost vždy ověřujeme podle přesného domu.</p>
+        <div class="v4-head" data-rv>
+          <p class="v4-kicker">Okolí Poruby</p>
+          <h2 class="v4-h2">Sousední <em>části.</em></h2>
         </div>
-        <div class="loc-grid">
-            <a class="loc-card" href="/internet-pustkovec/"><h3>Pustkovec</h3><p>Klidná rodinná zástavba u Poruby a kampusu VŠB.</p><b>Průvodce lokalitou →</b></a>
-            <a class="loc-card" href="/internet-trebovice/"><h3>Třebovice</h3><p>Rezidenční část s rodinnými domy a zámeckým parkem.</p><b>Průvodce lokalitou →</b></a>
-            <a class="loc-card" href="/internet-svinov/"><h3>Svinov</h3><p>Dopravní uzel s rodinnými domy i bytovkami u nádraží.</p><b>Průvodce lokalitou →</b></a>
-            <a class="loc-card" href="/lokality/"><h3>Všechny lokality</h3><p>Obvody i jednotlivé části Ostravy podle oblasti.</p><b>Přehled lokalit →</b></a>
+        <div class="v4-near">
+          <a href="/internet-pustkovec/"><b>Pustkovec</b><span>Klidná rodinná zástavba u Poruby a kampusu VŠB.</span></a>
+          <a href="/internet-trebovice/"><b>Třebovice</b><span>Rezidenční část s rodinnými domy a zámeckým parkem.</span></a>
+          <a href="/internet-svinov/"><b>Svinov</b><span>Dopravní uzel s rodinnými domy i bytovkami u nádraží.</span></a>
+          <a href="/lokality/"><b>Všechny lokality</b><span>Obvody i jednotlivé části Ostravy podle oblasti.</span></a>
         </div>
       </div>
     </section>
 
-    <!-- OVĚŘENÍ: formulář -->
-    <section class="v3-sec v3-cta" id="overeni" aria-label="Ověření dostupnosti">
-      <div class="wrap">
-        <div>
-          <span class="eyebrow">Ověření zdarma</span>
-          <h2 class="v3-h2">Ověřte internet <span class="v3-yel">v Porubě.</span></h2>
-          <p class="lead">Pošlete přesnou adresu. Ověříme, co je u vašeho domu skutečně zavedené, a ozveme se do 30 minut v pracovní dny.</p>
-          <div class="v3-mini">
-            <div><b>Adresa</b><span>ulice a číslo domu</span></div>
-            <div><b>Ověření</b><span>přímo pro váš dům</span></div>
-            <div><b>Hovor</b><span>do 30 minut</span></div>
-          </div>
+    <!-- 8 OVĚŘENÍ -->
+    <section class="v4-sec v4-final" id="overeni" aria-label="Ověření dostupnosti">
+      <div class="wrap v4-final__in">
+        <div data-rv>
+          <p class="v4-kicker">Ověření zdarma</p>
+          <h2 class="v4-h2">Ověřte internet <em>v Porubě.</em></h2>
+          <div class="v4-call"><small>Raději zavoláte?</small><a href="tel:+420777425230">777 425 230</a><small>V pracovní dny. Jinak další pracovní den ráno.</small></div>
         </div>
-        <form class="form-panel" name="overeni-internet-ostrava-poruba" action="/api/leads" method="post" data-lead-form>
+        <form class="form-panel" data-rv style="--i:1" name="overeni-internet-ostrava-poruba" action="/api/leads" method="post" data-lead-form>
           <h3>Ověřit dostupnost v Porubě</h3>
           <p>Formulář je nezávazný. Odeslání není objednávka.</p>
           <div class="form-grid">
@@ -516,14 +544,16 @@
                   <input id="email" name="email" type="email" autocomplete="email" placeholder="vas@email.cz">
                 </div>
               </div>
-            <label class="consent"><input type="checkbox" name="souhlas" required> <span>Souhlasím se zpracováním údajů podle <a href="/ochrana-udaju/">zásad ochrany údajů</a></span></label>
+            
             <button class="btn btn-primary" type="submit" style="grid-column:1/-1">Odeslat nezávazný dotaz <span class="v3-arr" aria-hidden="true">→</span></button>
+            <p class="v4-consent" style="grid-column:1/-1">Odesláním souhlasíte se zpracováním údajů pro vyřízení dotazu. <a href="/ochrana-udaju/">Ochrana údajů</a></p>
             <div class="form-reassure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg> Nezávazné · Ozveme se do 30 minut</div>
           </div>
         </form>
       </div>
     </section>
   </main>
+
   <footer class="site-footer">
     <div class="wrap">
       <div class="footer-grid">
@@ -531,7 +561,7 @@
         <div><h4>Lokality</h4><div class="footer-links"><a href="/lokality/">Všechny lokality</a><a href="/internet-svinov/">Svinov</a><a href="/internet-pustkovec/">Pustkovec</a><a href="/internet-trebovice/">Třebovice</a></div></div>
         <div><h4>Kontakt</h4><div class="footer-links"><a href="tel:+420777425230">777 425 230</a><a href="mailto:terc@obchod.poda.cz">terc@obchod.poda.cz</a><a href="/kontakt/">Napsat nám</a><a href="/poradna/">Poradna</a></div></div>
       </div>
-      <div class="footer-bottom">© 2026 InternetOstrava.cz · obchodní zástupce PODA a.s.</div>
+      <div class="footer-bottom">© 2026 InternetOstrava.cz · obchodní zástupce PODA a.s.<div class="v4-legal">Milan Terč · IČO 75546230</div></div>
     </div>
   </footer>
 
@@ -575,7 +605,7 @@
                   <input id="modal-email" name="email" type="email" autocomplete="email" placeholder="vas@email.cz">
                 </div>
               </div>
-          <label class="consent"><input type="checkbox" name="souhlas" required> <span>Souhlasím se zpracováním údajů podle <a href="/ochrana-udaju/">zásad ochrany údajů</a></span></label>
+          <p class="v4-consent" style="grid-column:1/-1">Odesláním souhlasíte se zpracováním údajů pro vyřízení dotazu. <a href="/ochrana-udaju/">Ochrana údajů</a></p>
           <button class="btn btn-primary" type="submit" style="grid-column:1/-1">Odeslat nezávazný dotaz →</button>
           <div class="form-reassure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg> Nezávazné · Ozveme se do 30 minut</div>
         </div>
@@ -584,6 +614,6 @@
   </div>
 
   <script src="/assets/main.js?v=r32" defer></script>
-  <script src="/assets/motion.js?v=r32" defer></script>
+  <script src="/assets/v4.js?v=r32" defer></script>
 </body>
 </html>

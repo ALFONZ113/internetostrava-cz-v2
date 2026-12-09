@@ -2,6 +2,18 @@
 
 Najnovší záznam je **hore**. Jeden záznam = jedna dokončená pracovná dávka (Claude Code, Codex, ChatGPT, Hermes alebo ručne). Žiadne heslá, tokeny ani údaje zákazníkov. Šablóna a pravidlá: wiki `30-sablony/handoff.md` a `10-wiki/handoff/README.md` v ALFONZ113/osobna-wiki.
 
+## 2026-12-09 – NÁVRH redizajnu v4 „Světlo k domu“ (prototyp, nemergovať)
+
+- **Projekt:** InternetOstrava.cz
+- **Vykonaná úloha:** Klikateľný prototyp homepage (Ads zóna) a /internet-ostrava-poruba/ (PODA zóna) v novom rozložení: menej textu na očiach, SEO text presunutý do rozbaľovacích sekcií (nič nezmazané), motion cez CSS + IntersectionObserver. Nové súbory assets/v4.css a assets/v4.js (bez knižníc), načítané len na týchto 2 stránkach namiesto motion.js. Karty taríf, formuláre (/api/leads), okno a mobilná lišta z main.js ostávajú. Súhlas: checkbox nahradený vetou pod tlačidlom; pätička: drobný riadok Milan Terč · IČO. Vetva vychádza z PR 26 (karty s detailom).
+- **Nástroj:** Claude Code
+- **Výsledok:** vetva `claude/project-thread-usmyp8`, draft PR „NÁVRH v4“ – len na náhľad
+- **Odkaz:** project files `redizajn-v4/` (snímky 390 px a desktop, nákres, zdôvodnenie)
+- **Testovanie:** `npm run check` OK, `npm run seo:audit` 0 chýb / 0 varovaní. Playwright lokálne 390×844 a 1440×900, /api/leads zablokované, nič neodoslané.
+- **Nasadenie:** NIE. Prototyp, nemergovať. Produkčná verzia by išla cez generátor lokalít (scripts/build-lokality.mjs) pre všetkých 18 lokalít.
+- **Zostávajúce problémy:** main.js: ak je .city-marquee skrytý cez display:none, fillMarquee() sa zacyklí (šírka 0) – v návrhu obídené prázdnym `<div class="city-marquee" hidden>`; pri nasadení opraviť guard v main.js. Merania (GTM) stále chýbajú.
+- **Ďalší krok:** Milanko pozrie Vercel preview na mobile, vyberie čo ponechať; potom plán nasadenia po stránkach (homepage → /tarify/ → generátor lokalít).
+
 ## 2026-12-09 – Karty tarifů, pás čísel a /tarify/ podle auditu
 
 - **Projekt:** InternetOstrava.cz
