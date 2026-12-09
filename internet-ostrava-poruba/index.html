@@ -8,7 +8,7 @@
   <link rel="preload" as="image" href="/assets/loc-poruba.webp" fetchpriority="high">
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/oswald-latin-ext.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/oswald-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/redesign.css?v=r31">
+  <link rel="stylesheet" href="/assets/redesign.css?v=r32">
   <meta property="og:title" content="PODA internet Ostrava-Poruba | Dostupnost podle adresy">
   <meta property="og:description" content="PODA internet v Porubě od 300 Kč/měs. první rok. Ověření podle přesné adresy, odpověď do 30 minut.">
   <meta property="og:type" content="website">
@@ -239,7 +239,7 @@
   }
   </script>
   <meta name="gtm-id" content="">
-  <script src="/assets/analytics.js?v=r31" defer></script>
+  <script src="/assets/analytics.js?v=r32" defer></script>
 </head>
 <body class="home-redesign loc-v3">
   <header class="site-header">
@@ -290,7 +290,7 @@
               <label class="v3-addr__f" for="hero-phone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8.1 9.5a16 16 0 0 0 6 6l1.1-1.1a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2Z"/></svg><span><small>Telefon</small><input id="hero-phone" name="telefon" type="tel" autocomplete="tel" placeholder="+420 …" required></span></label>
               <button class="btn btn-primary" type="submit">Ověřit adresu <span class="v3-arr" aria-hidden="true">→</span></button>
             </div>
-            <label class="consent"><input type="checkbox" name="souhlas" required> <span>Souhlasím se zpracováním údajů pro vyřízení dotazu podle <a href="/ochrana-udaju/">zásad ochrany údajů</a></span></label>
+            <p class="consent-note">Odesláním souhlasíte se zpracováním údajů pro vyřízení dotazu. <a href="/ochrana-udaju/">Ochrana údajů</a></p>
           </form>
           <div class="v3-checks">
             <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Zdarma a nezávazně</span>
@@ -373,23 +373,25 @@
           <article class="v3-tc is-ft">
             <span class="v3-tc__tag">Oblíbená</span>
             <h3>2Giga</h3>
-            <p class="v3-tc__sub">Optický internet PODA a televize Basic s 85+ kanály.</p>
+            <p class="v3-tc__sub">Rychlý optický internet PODA pro celou domácnost, streamování i práci z domova.</p>
             <div class="v3-tc__pr"><b>300</b><span>Kč / měsíc</span></div>
             <p class="v3-tc__sub">prvních 12 měsíců, poté 560 Kč měsíčně</p>
             <div class="v3-bar"><div class="row"><span>↓ Stahování</span><b>2 000 Mb/s</b></div><div class="tr"><i style="width:40%"></i></div></div>
             <div class="v3-bar"><div class="row"><span>↑ Odesílání</span><b>2 000 Mb/s</b></div><div class="tr"><i style="width:40%"></i></div></div>
-            <ul><li>Televize Basic s 85+ kanály v ceně</li><li>Po 12 měsících možnost změny tarifu</li><li>Instalace zdarma</li></ul>
+            <ul><li>Televize Basic v ceně</li><li>Po 12 měsících možnost změny tarifu</li><li>Instalace zdarma</li></ul>
+            <details class="v3-tc__more"><summary>Více o tarifu</summary><ul><li>Televize Basic: <b>85+ kanálů</b> v ceně</li><li>Stejná rychlost nahoru i dolů</li><li>Mesh router Wi-Fi 7 volitelně za 90 Kč měsíčně</li></ul></details>
             <a class="btn btn-primary" href="#overeni" data-open-lead-modal data-lead-intent="order" data-tariff="2Giga" data-tariff-price="300 Kč / měsíc, poté 560 Kč">Chci tento tarif</a>
           </article>
           <article class="v3-tc">
             <span class="v3-tc__tag">S výběrem stanic</span>
             <h3>2Gb + TV Mých 10</h3>
-            <p class="v3-tc__sub">Televize Mých 10: televize a k tomu 10 stanic podle vašeho výběru.</p>
+            <p class="v3-tc__sub">Stejně rychlý optický internet PODA a k tomu televize se stanicemi podle vás.</p>
             <div class="v3-tc__pr"><b>440</b><span>Kč / měsíc</span></div>
             <p class="v3-tc__sub">prvních 12 měsíců, poté 650 Kč měsíčně</p>
             <div class="v3-bar"><div class="row"><span>↓ Stahování</span><b>2 000 Mb/s</b></div><div class="tr"><i style="width:40%"></i></div></div>
             <div class="v3-bar"><div class="row"><span>↑ Odesílání</span><b>2 000 Mb/s</b></div><div class="tr"><i style="width:40%"></i></div></div>
-            <ul><li>TV + vlastních 10 stanic</li><li>Po 12 měsících možnost změny tarifu</li><li>Instalace zdarma</li></ul>
+            <ul><li>TV Mých 10 v ceně</li><li>Po 12 měsících možnost změny tarifu</li><li>Instalace zdarma</li></ul>
+            <details class="v3-tc__more"><summary>Více o tarifu</summary><ul><li>TV Mých 10: <b>103 + 10 stanic</b>, 10 si vyberete sami</li><li>Stejná rychlost nahoru i dolů</li><li>Mesh router Wi-Fi 7 volitelně za 90 Kč měsíčně</li></ul></details>
             <a class="btn btn-dark" href="#overeni" data-open-lead-modal data-lead-intent="order" data-tariff="2Gb + TV Mých 10" data-tariff-price="440 Kč / měsíc, poté 650 Kč">Chci tento tarif</a>
           </article>
           <article class="v3-tc">
@@ -401,6 +403,7 @@
             <div class="v3-bar"><div class="row"><span>↓ Stahování</span><b>5 000 Mb/s</b></div><div class="tr"><i style="width:100%"></i></div></div>
             <div class="v3-bar"><div class="row"><span>↑ Odesílání</span><b>5 000 Mb/s</b></div><div class="tr"><i style="width:100%"></i></div></div>
             <ul><li>Samostatný internet bez televize</li><li>Home office, velké soubory, hraní</li><li>Instalace zdarma</li></ul>
+            <details class="v3-tc__more"><summary>Více o tarifu</summary><ul><li>Nejvyšší rychlost z nabídky: <b>5 000 / 5 000 Mb/s</b></li><li>Stejná rychlost nahoru i dolů</li><li>Mesh router Wi-Fi 7 volitelně za 90 Kč měsíčně</li></ul></details>
             <a class="btn btn-dark" href="#overeni" data-open-lead-modal data-lead-intent="order" data-tariff="5Giga" data-tariff-price="790 Kč / měsíc">Chci tento tarif</a>
           </article>
         </div>
@@ -513,8 +516,8 @@
                   <input id="email" name="email" type="email" autocomplete="email" placeholder="vas@email.cz">
                 </div>
               </div>
-            <label class="consent"><input type="checkbox" name="souhlas" required> <span>Souhlasím se zpracováním údajů podle <a href="/ochrana-udaju/">zásad ochrany údajů</a></span></label>
             <button class="btn btn-primary" type="submit" style="grid-column:1/-1">Odeslat nezávazný dotaz <span class="v3-arr" aria-hidden="true">→</span></button>
+            <p class="consent-note">Odesláním souhlasíte se zpracováním údajů pro vyřízení dotazu. <a href="/ochrana-udaju/">Ochrana údajů</a></p>
             <div class="form-reassure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg> Nezávazné · Ozveme se do 30 minut</div>
           </div>
         </form>
@@ -528,7 +531,7 @@
         <div><h4>Lokality</h4><div class="footer-links"><a href="/lokality/">Všechny lokality</a><a href="/internet-svinov/">Svinov</a><a href="/internet-pustkovec/">Pustkovec</a><a href="/internet-trebovice/">Třebovice</a></div></div>
         <div><h4>Kontakt</h4><div class="footer-links"><a href="tel:+420777425230">777 425 230</a><a href="mailto:terc@obchod.poda.cz">terc@obchod.poda.cz</a><a href="/kontakt/">Napsat nám</a><a href="/poradna/">Poradna</a></div></div>
       </div>
-      <div class="footer-bottom">© 2026 InternetOstrava.cz · obchodní zástupce PODA a.s.</div>
+      <div class="footer-bottom">© 2026 InternetOstrava.cz · obchodní zástupce PODA a.s.</div><div class="footer-legal">Provozovatel: Milan Terč · IČO 75546230</div>
     </div>
   </footer>
 
@@ -572,15 +575,15 @@
                   <input id="modal-email" name="email" type="email" autocomplete="email" placeholder="vas@email.cz">
                 </div>
               </div>
-          <label class="consent"><input type="checkbox" name="souhlas" required> <span>Souhlasím se zpracováním údajů podle <a href="/ochrana-udaju/">zásad ochrany údajů</a></span></label>
           <button class="btn btn-primary" type="submit" style="grid-column:1/-1">Odeslat nezávazný dotaz →</button>
+          <p class="consent-note">Odesláním souhlasíte se zpracováním údajů pro vyřízení dotazu. <a href="/ochrana-udaju/">Ochrana údajů</a></p>
           <div class="form-reassure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg> Nezávazné · Ozveme se do 30 minut</div>
         </div>
       </form>
     </section>
   </div>
 
-  <script src="/assets/main.js?v=r31" defer></script>
-  <script src="/assets/motion.js?v=r31" defer></script>
+  <script src="/assets/main.js?v=r32" defer></script>
+  <script src="/assets/motion.js?v=r32" defer></script>
 </body>
 </html>

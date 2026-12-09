@@ -15,23 +15,27 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const ORIGIN = "https://internetostrava.cz";
-const CACHE = "r30";
+const CACHE = "r32";
 const PHONE = { tel: "tel:+420777425230", display: "777 425 230" };
 const EMAIL = "terc@obchod.poda.cz";
 
 /* Ceny a názvy tarifů v PODA zóně – shodné s /poda-internet-ostrava/.
    Tarify PODA platné od 8. 12. 2026. `after` = cena po akčním období 12 měsíců. */
+const MESH = "Mesh router Wi-Fi 7 volitelně za 90 Kč měsíčně";
 const TARIFFS = [
   { name: "2Giga", price: 300, after: 560, tag: "Oblíbená", featured: true, down: 2000, up: 2000,
-    sub: "Optický internet PODA a televize Basic s 85+ kanály.",
-    points: ["Televize Basic s 85+ kanály v ceně", "Po 12 měsících možnost změny tarifu", "Instalace zdarma"] },
+    sub: "Rychlý optický internet PODA pro celou domácnost, streamování i práci z domova.",
+    points: ["Televize Basic v ceně", "Po 12 měsících možnost změny tarifu", "Instalace zdarma"],
+    more: ["Televize Basic: <b>85+ kanálů</b> v ceně", "Stejná rychlost nahoru i dolů", MESH] },
   { name: "2Gb + TV Mých 10", price: 440, after: 650, tag: "S výběrem stanic", down: 2000, up: 2000,
-    sub: "Televize Mých 10: televize a k tomu 10 stanic podle vašeho výběru.",
-    points: ["TV + vlastních 10 stanic", "Po 12 měsících možnost změny tarifu", "Instalace zdarma"] },
+    sub: "Stejně rychlý optický internet PODA a k tomu televize se stanicemi podle vás.",
+    points: ["TV Mých 10 v ceně", "Po 12 měsících možnost změny tarifu", "Instalace zdarma"],
+    more: ["TV Mých 10: <b>103 + 10 stanic</b>, 10 si vyberete sami", "Stejná rychlost nahoru i dolů", MESH] },
   { name: "5Giga", price: 790, tag: "Nejvyšší rychlost", down: 5000, up: 5000,
     sub: "Pro náročný provoz, velké soubory a hodně zařízení najednou.",
     note: "s televizí jako 5Giga + TV Mých 10 za 880 Kč měsíčně",
-    points: ["Samostatný internet bez televize", "Home office, velké soubory, hraní", "Instalace zdarma"] },
+    points: ["Samostatný internet bez televize", "Home office, velké soubory, hraní", "Instalace zdarma"],
+    more: ["Nejvyšší rychlost z nabídky: <b>5 000 / 5 000 Mb/s</b>", "Stejná rychlost nahoru i dolů", MESH] },
 ];
 /* Tarif, který se nevejde do třech karet, ale patří do schema Offer. */
 const EXTRA_OFFERS = [
@@ -121,6 +125,7 @@ function page(p) {
             ` : ""}${bar("↓ Stahování", t.down, MAX_SPEED)}
             ${bar("↑ Odesílání", t.up, MAX_SPEED)}
             <ul>${t.points.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+            <details class="v3-tc__more"><summary>Více o tarifu</summary><ul>${t.more.map((x) => `<li>${x}</li>`).join("")}</ul></details>
             <a class="btn ${t.featured ? "btn-primary" : "btn-dark"}" href="#overeni" data-open-lead-modal data-lead-intent="order" data-tariff="${esc(t.name)}" data-tariff-price="${t.price} Kč / měsíc${t.after ? `, poté ${t.after} Kč` : ""}">Chci tento tarif</a>
           </article>`).join("\n");
   const neighbours = p.neighbours.map((n) => `            <a class="loc-card" href="/${n.slug}/"><h3>${esc(n.name)}</h3><p>${esc(n.desc)}</p><b>Průvodce lokalitou →</b></a>`).join("\n");
@@ -201,7 +206,7 @@ ${schema(p)}
               <label class="v3-addr__f" for="hero-phone">${ICON.tel}<span><small>Telefon</small><input id="hero-phone" name="telefon" type="tel" autocomplete="tel" placeholder="+420 …" required></span></label>
               <button class="btn btn-primary" type="submit">Ověřit adresu ${ARR}</button>
             </div>
-            <label class="consent"><input type="checkbox" name="souhlas" required> <span>Souhlasím se zpracováním údajů pro vyřízení dotazu podle <a href="/ochrana-udaju/">zásad ochrany údajů</a></span></label>
+            <p class="consent-note">Odesláním souhlasíte se zpracováním údajů pro vyřízení dotazu. <a href="/ochrana-udaju/">Ochrana údajů</a></p>
           </form>
           <div class="v3-checks">
             <span>${ICON.ok}Zdarma a nezávazně</span>
@@ -325,8 +330,8 @@ ${neighbours}
             ${field("address", "adresa", "Ulice a číslo domu", ICON.pin, `autocomplete="street-address" placeholder="${esc(p.addressPlaceholder)}" required`).replace('class="field wide"', 'class="field primary wide"')}
             ${field("phone", "telefon", "Telefon", ICON.tel, 'type="tel" autocomplete="tel" placeholder="+420 ..." required')}
             ${field("email", "email", "E-mail <small>· volitelné</small>", ICON.mail, 'type="email" autocomplete="email" placeholder="vas@email.cz"')}
-            <label class="consent"><input type="checkbox" name="souhlas" required> <span>Souhlasím se zpracováním údajů podle <a href="/ochrana-udaju/">zásad ochrany údajů</a></span></label>
             <button class="btn btn-primary" type="submit" style="grid-column:1/-1">Odeslat nezávazný dotaz ${ARR}</button>
+            <p class="consent-note">Odesláním souhlasíte se zpracováním údajů pro vyřízení dotazu. <a href="/ochrana-udaju/">Ochrana údajů</a></p>
             <div class="form-reassure">${ICON.shield} Nezávazné · Ozveme se do 30 minut</div>
           </div>
         </form>
@@ -340,7 +345,7 @@ ${neighbours}
         <div><h4>Lokality</h4><div class="footer-links">${footerLinks}</div></div>
         <div><h4>Kontakt</h4><div class="footer-links"><a href="${PHONE.tel}">${PHONE.display}</a><a href="mailto:${EMAIL}">${EMAIL}</a><a href="/kontakt/">Napsat nám</a><a href="/poradna/">Poradna</a></div></div>
       </div>
-      <div class="footer-bottom">© 2026 InternetOstrava.cz · obchodní zástupce PODA a.s.</div>
+      <div class="footer-bottom">© 2026 InternetOstrava.cz · obchodní zástupce PODA a.s.</div><div class="footer-legal">Provozovatel: Milan Terč · IČO 75546230</div>
     </div>
   </footer>
 
@@ -366,8 +371,8 @@ ${neighbours}
           ${field("modal-address", "adresa", "Ulice a číslo domu", ICON.pin, `autocomplete="street-address" placeholder="${esc(p.addressPlaceholder)}" required`).replace('class="field wide"', 'class="field primary wide"')}
           ${field("modal-phone", "telefon", "Telefon", ICON.tel, 'type="tel" autocomplete="tel" placeholder="+420 ..." required', false)}
           ${field("modal-email", "email", "E-mail <small>· volitelné</small>", ICON.mail, 'type="email" autocomplete="email" placeholder="vas@email.cz"', false)}
-          <label class="consent"><input type="checkbox" name="souhlas" required> <span>Souhlasím se zpracováním údajů podle <a href="/ochrana-udaju/">zásad ochrany údajů</a></span></label>
           <button class="btn btn-primary" type="submit" style="grid-column:1/-1">Odeslat nezávazný dotaz →</button>
+          <p class="consent-note">Odesláním souhlasíte se zpracováním údajů pro vyřízení dotazu. <a href="/ochrana-udaju/">Ochrana údajů</a></p>
           <div class="form-reassure">${ICON.shield} Nezávazné · Ozveme se do 30 minut</div>
         </div>
       </form>

@@ -380,6 +380,21 @@ if ("IntersectionObserver" in window && pageLeadForms.length) {
   pageLeadForms.forEach((form) => leadBarObserver.observe(form));
 }
 
+/* Lišta Zavolat / Ověřit nesmí zakrývat karty tarifů: každá karta má vlastní tlačítko,
+   proto se lišta schová, dokud je některá karta na obrazovce. */
+const tariffCards = document.querySelectorAll(".v3-tc");
+if ("IntersectionObserver" in window && tariffCards.length) {
+  const visibleCards = new Set();
+  const cardBarObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) visibleCards.add(entry.target);
+      else visibleCards.delete(entry.target);
+    });
+    document.body.classList.toggle("tariff-card-visible", visibleCards.size > 0);
+  }, { threshold: 0 });
+  tariffCards.forEach((card) => cardBarObserver.observe(card));
+}
+
 if (!reduceMotion) {
   const revealItems = document.querySelectorAll(".section, .section-compact, .city-marquee");
   revealItems.forEach((item) => item.classList.add("reveal-ready"));
@@ -425,7 +440,7 @@ if (siteHeader) {
    Konverzni vrstva formularu
    ---------------------------------------------------------------------------
    1. Rozepsany formular prezije odchod ze stranky (7 dni, localStorage).
-      Souhlas se zpracovanim se zamerne NEUKLADA - musi byt vzdy aktivni ukon.
+      Odeslani je vzdy aktivni ukon uzivatele (souhlas = veta pod tlacitkem).
    2. E-mail je nepovinny, proto je schovany pod prepinacem. Uzivatel vidi
       dve povinna pole misto tri, coz je hlavni packa na dokonceni formulare.
    3. Telefon se pred odeslanim normalizuje a pri opusteni pole se kontroluje
