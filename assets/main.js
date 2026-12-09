@@ -128,15 +128,17 @@ const MODAL_PRESETS = {
 function configureLeadModal(trigger) {
   const intent = trigger?.dataset?.leadIntent === "order" ? "order" : "availability";
   const preset = MODAL_PRESETS[intent];
-  if (leadModalEyebrow) leadModalEyebrow.textContent = preset.eyebrow;
-  if (leadModalTitle) leadModalTitle.textContent = preset.title;
-  if (leadModalIntro) leadModalIntro.textContent = preset.intro;
-  if (leadModalSubmit) leadModalSubmit.textContent = preset.submit;
+  const custom = trigger?.dataset || {};
+  if (leadModalEyebrow) leadModalEyebrow.textContent = custom.leadEyebrow || preset.eyebrow;
+  if (leadModalTitle) leadModalTitle.textContent = custom.leadTitle || preset.title;
+  if (leadModalIntro) leadModalIntro.textContent = custom.leadIntro || preset.intro;
+  if (leadModalSubmit) leadModalSubmit.textContent = custom.leadSubmit || preset.submit;
   if (leadModalTypeInput) leadModalTypeInput.value = preset.leadType;
 
-  const tariff = trigger?.dataset?.tariff;
-  const price = trigger?.dataset?.tariffPrice;
-  if (intent === "order" && tariff) {
+  // Tarif se předvyplní u objednávky i u ověření konkrétního tarifu (např. „Ověřit 5 GIGA“).
+  const tariff = custom.tariff;
+  const price = custom.tariffPrice;
+  if (tariff) {
     if (leadModalTariffName) leadModalTariffName.textContent = tariff;
     if (leadModalTariffPrice) leadModalTariffPrice.textContent = price || "";
     if (leadModalTariffInput) leadModalTariffInput.value = price ? `${tariff} (${price})` : tariff;
@@ -176,6 +178,19 @@ document.querySelectorAll("[data-open-lead-modal]").forEach((trigger) => {
     if (!leadModal) return;
     event.preventDefault();
     openLeadModal(trigger);
+  });
+});
+
+// Hero CTA: plynulý posun na formulář pod nabídkou a kurzor do pole adresy (žádné okno).
+document.querySelectorAll("[data-focus-address]").forEach((trigger) => {
+  trigger.addEventListener("click", (event) => {
+    const input = document.querySelector(trigger.getAttribute("href"));
+    if (!input) return;
+    event.preventDefault();
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    (input.closest("form") || input).scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+    input.focus({ preventScroll: true });
+    track("hero_cta_click", { tarif: "2 GIGA", source_page: window.location.pathname });
   });
 });
 

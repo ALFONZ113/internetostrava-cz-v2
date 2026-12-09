@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T22:07:34.983Z",
+  "generatedAt": "2026-12-09T21:09:25.824Z",
   "pages": 41,
   "indexable": 39,
   "schemaBlocks": 38,
@@ -7,7 +7,7 @@
   "thinPages": [],
   "wordCounts": {
     "/dostupnost/": 1085,
-    "/": 1069,
+    "/": 1070,
     "/internet-belsky-les/": 1142,
     "/internet-hrabuvka/": 1533,
     "/internet-hulvaky/": 1370,
@@ -44,7 +44,7 @@
     "/poradna/problem-u-poskytovatele-nebo-doma/": 727,
     "/poradna/slaba-wifi-v-panelaku/": 734,
     "/poradna/vysoky-ping-pri-hrani/": 738,
-    "/tarify/": 1216
+    "/tarify/": 1218
   },
   "errors": [],
   "warnings": []

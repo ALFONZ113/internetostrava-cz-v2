@@ -20,7 +20,7 @@
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/oswald-latin-ext.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/oswald-latin.woff2" crossorigin>
 
-  <link rel="stylesheet" href="/assets/redesign.css?v=r30">
+  <link rel="stylesheet" href="/assets/redesign.css?v=r31">
   <meta property="og:title" content="Internet Ostrava – optické připojení až 5 Gb/s">
   <meta property="og:description" content="Rychlý internet v Ostravě a okolí. Ověřte dostupnost optického připojení na vaší adrese.">
   <meta property="og:type" content="website">
@@ -100,7 +100,7 @@
   }
   </script>
   <meta name="gtm-id" content="">
-  <script src="/assets/analytics.js?v=r30" defer></script>
+  <script src="/assets/analytics.js?v=r31" defer></script>
 </head>
 <body class="home-redesign home-v3">
   <header class="site-header">
@@ -143,11 +143,15 @@
       <div class="wrap v3-hero__in">
         <div>
           <span class="eyebrow">Optické připojení · Ostrava a okolí</span>
-          <h1 id="v3-hero-title">Internet, který drží<br> <span>rytmus Ostravy.</span></h1>
-          <p class="lead">Pošlete přesnou adresu. Ověříme, co u vás opravdu jde zapojit – optiku až 2&nbsp;Gb/s, s&nbsp;televizí i&nbsp;bez ní.</p>
-          <form class="v3-hero__form" name="overeni-hero" action="/api/leads" method="post" data-lead-form>
+          <h1 id="v3-hero-title">Optika 2&nbsp;GIGA<br> <span>v&nbsp;Ostravě</span></h1>
+          <div class="v3-offer">
+            <p class="v3-offer__price"><b>300&nbsp;Kč</b> měsíčně</p>
+            <p class="v3-offer__terms">prvních 12 měsíců.<br>Od 13. měsíce 560&nbsp;Kč měsíčně.<br>Na vybraných adresách.</p>
+            <a class="btn btn-primary v3-offer__cta" href="#hero-address" data-focus-address>Ověřit 2&nbsp;GIGA na mé adrese</a>
+          </div>
+          <form class="v3-hero__form" id="hero-overeni" name="overeni-hero" action="/api/leads" method="post" data-lead-form>
             <input type="hidden" name="lead_type" value="availability">
-            <input type="hidden" name="poznamka" value="Ověření z hero sekce">
+            <input type="hidden" name="poznamka" value="Ověření 2 GIGA z hero sekce">
             <div class="field hp-field" aria-hidden="true"><label for="hero-website">Web</label><input id="hero-website" name="website" tabindex="-1" autocomplete="off"></div>
             <div class="v3-addr">
               <label class="v3-addr__f" for="hero-address">
@@ -474,8 +478,8 @@
     </section>
   </div>
 
-  <script src="/assets/main.js?v=r30" defer></script>
-  <script src="/assets/motion.js?v=r30" defer></script>
+  <script src="/assets/main.js?v=r31" defer></script>
+  <script src="/assets/motion.js?v=r31" defer></script>
 </body>
 </html>
 

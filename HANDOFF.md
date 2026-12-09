@@ -2,6 +2,18 @@
 
 Najnovší záznam je **hore**. Jeden záznam = jedna dokončená pracovná dávka (Claude Code, Codex, ChatGPT, Hermes alebo ručne). Žiadne heslá, tokeny ani údaje zákazníkov. Šablóna a pravidlá: wiki `30-sablony/handoff.md` a `10-wiki/handoff/README.md` v ALFONZ113/osobna-wiki.
 
+## 2026-12-09 – Hero 2 GIGA na homepage a okno „Ověřit 5 GIGA“ na /tarify/
+
+- **Projekt:** InternetOstrava.cz
+- **Vykonaná úloha:** Homepage hero prerobené na ponuku „Optika 2 GIGA v Ostravě“ (300 Kč prvních 12 mesiacov, od 13. mesiaca 560 Kč, na vybraných adresách) + CTA „Ověřit 2 GIGA na mé adrese“, ktoré plynulo zroluje na existujúci formulár a dá kurzor do poľa adresy (žiadne okno). Na /tarify/ pri Giga 5000 žlté tlačidlo „Ověřit 5 GIGA na adrese“ otvára existujúce lead okno s predvoleným tarifom Giga 5000 (790 Kč), titulkom „Ověřit 5 GIGA“ a lead_type availability. Okno: na mobile bottom sheet, veľké X (48 px), zatvorenie klepnutím mimo a Esc, nikdy automaticky; na desktope max-height so scrollom. main.js: voliteľné data-lead-title/eyebrow/intro/submit na spúšťači, tarif sa predvyplní vždy, keď ho spúšťač má. Cache token r30 → r31 na všetkých stránkach.
+- **Nástroj:** Claude Code
+- **Výsledok:** vetva `claude/project-thread-q3lxtu`, draft PR do main
+- **Odkaz:** PR „Hero 2 GIGA + okno Ověřit 5 GIGA“; snímky v project files `hero-2giga/`
+- **Testovanie:** `npm run check` OK, `npm run seo:audit` 0 chýb / 0 varovaní. Playwright lokálne (390×844 a 1440×900, /api/leads zablokované, nič neodoslané): obe ceny v prvej obrazovke na mobile (560 Kč končí na 404 px z 844), CTA → focus #hero-address, okno pri načítaní skryté, po kliknutí otvorené s tarifom „Giga 5000 (790 Kč / měsíc)“, zatvorenie X / Esc / mimo OK, ostatné „Chci tento tarif“ ostávajú order.
+- **Nasadenie:** nenasadené, čaká na Milankov súhlas s merge
+- **Zostávajúce problémy:** Milankove snímky z poda.cz uvádzajú 2Giga 300 → 560 Kč pod „Jen internet“, web (PR 24) ho vedie ako Giga 2000 + TV s 85+ kanálmi a Giga 5000 ako jediný samostatný internet. Podľa pokynu nemenené; hero TV nesľubuje. Ceny 5 GIGA (790 / 880 Kč) zo zadania z 8. 12. (facts.json), zhodné s poda.cz snímkami.
+- **Ďalší krok:** pozrieť Vercel preview na mobile, merge; potom rozhodnúť, či 2 GIGA na webe vykazovať ako internet s TV alebo samostatný internet.
+
 ## 2026-12-08 – Nové tarify PODA od 8. 12. 2026
 
 - **Projekt:** InternetOstrava.cz
