@@ -2,6 +2,19 @@
 
 Najnovší záznam je **hore**. Jeden záznam = jedna dokončená pracovná dávka (Claude Code, Codex, ChatGPT, Hermes alebo ručne). Žiadne heslá, tokeny ani údaje zákazníkov. Šablóna a pravidlá: wiki `30-sablony/handoff.md` a `10-wiki/handoff/README.md` v ALFONZ113/osobna-wiki.
 
+## 2026-12-10 – Práca agenta z mobilu (pravidlá a podagenti)
+
+- **Projekt:** InternetOstrava.cz
+- **Vykonaná úloha:** Do CLAUDE.md pridaná sekcia „Práca agenta z mobilu": čo agent robí sám, čo iba po Milankovom súhlase, postup vetva → zóna → `npm run check` + `npm run seo:audit` → merge-guard → Vercel preview → otázka „Mergnúť do main?". Noví podagenti v `.claude/agents/`: `merge-guard`, `copy-cz`, `ads-compliance`, `seo-auditor` (Sonnet). Kód webu sa nemenil.
+- **Nástroj:** Claude Code (cloud)
+- **Výsledok:** vetva `claude/mobil-agent-setup`
+- **Odkaz:** porovnanie `main...claude/mobil-agent-setup` na GitHube
+- **Testovanie:** `npm run check` OK, `npm run seo:audit` 0 chýb / 0 varovaní. `.vercelignore` vylučuje `.claude/`, `CLAUDE.md` aj `HANDOFF.md`, nič z toho nebude verejné.
+- **Nasadenie:** nenasadené, čaká na Milankov súhlas s merge (zmena iba v .md súboroch)
+- **Zostávajúce problémy:** pôvodní globálni podagenti z PC (`~/.claude/agents`) neboli dostupní, noví sú napísaní podľa pravidiel tohto repa.
+- **Ďalší krok:** pozrieť diff a mergnúť; zapnúť ochranu vetvy `main` (verejné repo, ide aj na GitHub Free).
+- **Dátum:** 10. 12. 2026
+
 ## 2026-12-09 – Karty tarifů, pás čísel a /tarify/ podle auditu
 
 - **Projekt:** InternetOstrava.cz

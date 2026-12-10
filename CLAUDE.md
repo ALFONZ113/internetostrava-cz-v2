@@ -46,6 +46,25 @@ Při jakékoli úpravě stránky nejdřív urči, do které zóny patří. Po ú
 - SEO automatizace (týdenní sběr dat + dvoutýdenní práce agenta): `docs/SEO-AUTOMATION.md`
 - SEO strategie a historie změn: docs/SEO-PLAN.md; nové stránky přidávat do sitemap.xml a llms.txt
 
+## Práca agenta z mobilu (Claude Code v cloude)
+
+Milanko zadáva úlohy z telefónu a výsledok kontroluje v mobile.
+
+**Bez pýtania:** čítanie, audit, návrhy, úpravy a commity na vlastnej vetve `claude/<kratky-popis>`, push tejto vetvy, draft PR do `main`, lokálne kontroly.
+
+**Iba po výslovnom súhlase Milanka v tejto session** („áno", „mergni"): merge alebo push do `main` (= produkčný deploy na Vercel), zmeny DNS, nastavení Vercelu a env premenných, zmeny `data/seo/facts.json`, mazanie súborov alebo dát, odoslanie e-mailu či správy tretej strane, spustenie alebo zmena reklám. Keď si nie si istý, kam akcia patrí, opýtaj sa.
+
+**Postup pri každej úlohe:**
+1. Nová vetva `claude/<kratky-popis>` z aktuálneho `main`.
+2. Urči zónu stránky (Ads alebo PODA SEO) a urob zmenu podľa pravidiel tohto súboru.
+3. Kontroly: `npm run check` a `npm run seo:audit` (0 chýb).
+4. Podagent `merge-guard` → verdikt GO alebo NO-GO. Pri NO-GO najprv oprav.
+5. Push vetvy a draft PR. Vercel z vetvy postaví preview, odkaz je v PR (check Vercelu).
+6. Záznam navrch do `HANDOFF.md`.
+7. Odpoveď do mobilu, max 8 riadkov: čo sa zmenilo, výsledok kontrol, verdikt merge-guard, odkaz na PR alebo preview. Posledný riadok samostatne: „Mergnúť do main?"
+
+**Podagenti** (`.claude/agents/`, Sonnet): `merge-guard` (kontrola pred merge), `copy-cz` (český text podľa zóny), `ads-compliance` (texty reklám, Google Ads iba do Ads zóny), `seo-auditor` (SEO audit iba na čítanie). Naraz najviac 2–3 podagenti.
+
 ## HANDOFF (odovzdávanie práce)
 
 Po dokončení každej pracovnej dávky doplň **navrch** súboru `HANDOFF.md` nový záznam podľa jeho formátu (projekt, vykonaná úloha, nástroj, výsledok, odkaz, testovanie, nasadenie, zostávajúce problémy, ďalší krok, dátum). Pri začatí práce si najprv prečítaj posledné 3 záznamy. Žiadne heslá, tokeny ani údaje zákazníkov. HANDOFF číta aj Milankov koordinátor Hermes.
