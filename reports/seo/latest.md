@@ -1,23 +1,23 @@
-# SEO report 2026-12-07
+# SEO report 2026-12-14
 
 Vygenerovano automaticky (`npm run seo:report`). Cisla z Google Search Console, technicke nalezy z `npm run seo:audit`.
 
 ## 1. Vykon ve vyhledavani
 
-Obdobi **2026-11-07 az 2026-12-04**, porovnano s 2026-10-10 az 2026-11-06.
+Obdobi **2026-11-14 az 2026-12-11**, porovnano s 2026-10-17 az 2026-11-13.
 
 | Metrika | Aktualne | Predchozi | Zmena |
 |---|---:|---:|---|
-| Kliky | 38 | 17 | (+21, lepsi) |
-| Zobrazeni | 3401 | 1975 | (+1426, lepsi) |
-| CTR | 1,12 % | 0,86 % | (+0,26, lepsi) |
-| Prumerna pozice | 12,7 | 15,3 | (-2,6, lepsi) |
+| Kliky | 39 | 19 | (+20, lepsi) |
+| Zobrazeni | 3958 | 2125 | (+1833, lepsi) |
+| CTR | 0,99 % | 0,89 % | (+0,09, lepsi) |
+| Prumerna pozice | 13,0 | 15,3 | (-2,3, lepsi) |
 
 | Zarizeni | Kliky | Zobrazeni | CTR | Pozice |
 |---|---:|---:|---:|---:|
-| MOBILE | 20 | 2205 | 0,91 % | 12,3 |
-| DESKTOP | 17 | 1162 | 1,46 % | 13,7 |
-| TABLET | 1 | 34 | 2,94 % | 8,1 |
+| MOBILE | 22 | 2575 | 0,85 % | 12,3 |
+| DESKTOP | 16 | 1344 | 1,19 % | 14,5 |
+| TABLET | 1 | 39 | 2,56 % | 7,7 |
 
 ## 2. Prilezitosti
 
@@ -25,20 +25,20 @@ Obdobi **2026-11-07 az 2026-12-04**, porovnano s 2026-10-10 az 2026-11-06.
 
 | Dotaz | Pozice | Zmena | Zobrazeni | Kliky | Cluster |
 |---|---:|---|---:|---:|---|
-| poda ostrava | 9,8 | (-4,6, lepsi) | 349 | 1 | Značkové dotazy PODA |
-| poda internet | 6,1 | (-1,8, lepsi) | 235 | 0 | Značkové dotazy PODA |
-| internet ostrava | 16,9 | (-8,8, lepsi) | 113 | 3 | Obecné dotazy Ostrava |
-| internet ostrava poruba | 19,1 | (-1,2, lepsi) | 100 | 0 | Městské části Ostravy |
-| internet poruba | 16,2 | (-3,6, lepsi) | 79 | 0 | Městské části Ostravy |
-| poda karviná | 10,8 | (-0,4, lepsi) | 60 | 0 | Značkové dotazy PODA |
-| poda internet ostrava | 7,4 | (-0,2, lepsi) | 38 | 1 | Značkové dotazy PODA |
-| poda dostupnost | 8,7 | (-0,1, lepsi) | 33 | 0 | Značkové dotazy PODA |
-| poda ostrava poruba | 11,8 | (+0,6, horsi) | 32 | 0 | - |
-| poda karvina | 11,5 | (+0,5, horsi) | 23 | 0 | Značkové dotazy PODA |
-| poda poruba | 10,5 | (+0,6, horsi) | 20 | 0 | - |
-| internet pokrytí | 18,9 | (-0,3, lepsi) | 14 | 0 | - |
-| podá ostrava | 10,5 | - | 12 | 0 | Značkové dotazy PODA |
-| vypadává internet | 16,2 | - | 12 | 0 | - |
+| poda ostrava | 9,5 | (-8,5, lepsi) | 431 | 1 | Značkové dotazy PODA |
+| poda internet | 6,1 | (-1,7, lepsi) | 312 | 0 | Značkové dotazy PODA |
+| internet ostrava | 18,5 | (-2,1, lepsi) | 114 | 2 | Obecné dotazy Ostrava |
+| internet ostrava poruba | 19,3 | (-0,8, lepsi) | 91 | 0 | Městské části Ostravy |
+| internet poruba | 15,8 | (-2,6, lepsi) | 71 | 0 | Městské části Ostravy |
+| poda karviná | 10,5 | (-0,9, lepsi) | 58 | 0 | Značkové dotazy PODA |
+| poda dostupnost | 8,3 | (-0,4, lepsi) | 45 | 0 | Značkové dotazy PODA |
+| poda internet ostrava | 7,3 | (-0,3, lepsi) | 39 | 1 | Značkové dotazy PODA |
+| poda ostrava poruba | 12,2 | (+1,0, horsi) | 29 | 0 | - |
+| poda | 7,8 | - | 27 | 0 | - |
+| poda karvina | 11,7 | (+0,7, horsi) | 21 | 0 | Značkové dotazy PODA |
+| poda poruba | 10,4 | (beze zmeny) | 19 | 0 | - |
+| vypadává internet | 15,8 | - | 13 | 0 | - |
+| podá ostrava | 10,3 | (-1,7, lepsi) | 12 | 0 | Značkové dotazy PODA |
 | proč vypadává wifi | 6,5 | - | 11 | 0 | - |
 
 ### 2.2 Viditelne stranky bez prokliku (problem snippetu)
@@ -48,9 +48,7 @@ Tady pomuze title a description, ne dalsi obsah.
 
 | Stranka | Zobrazeni | Pozice | Na jake dotazy rankuje |
 |---|---:|---:|---|
-| /internet-ostrava-jih/ | 30 | 9,0 | internet ostrava zábřeh (3); internet ostrava hrabůvka (2) |
-| /internet-hrabuvka/ | 18 | 9,1 | internet ostrava hrabůvka (1) |
-| /poradna/dostupnost-optickeho-internetu-ostrava/ | 18 | 5,4 | - |
+| /internet-hrabuvka/ | 24 | 8,7 | internet ostrava hrabůvka (2); poda ostrava hrabůvka (1) |
 
 ### 2.2b Stranky, ktere nikdo nevidi (problem pozice)
 
@@ -59,10 +57,11 @@ potrebuji hlubsi a konkretnejsi obsah a interni odkazy.
 
 | Stranka | Zobrazeni | Pozice | Na jake dotazy rankuje |
 |---|---:|---:|---|
-| /internet-ostrava-poruba/ | 255 | 11,4 | internet ostrava poruba (83); internet poruba (70); poda ostrava poruba (27) |
-| /internet-ostrava-vitkovice/ | 77 | 22,0 | internet vitkovice (41); internet vítkovice (20); internet kvítkovice (4) |
-| /tarify/ | 35 | 40,7 | internet ostrava (8); internet ostrava poruba (5); internet poruba (3) |
-| /internet-slezska-ostrava/ | 22 | 12,3 | internet slezke (5); internet slezská ostrava (1); internet v ostravě (1) |
+| /internet-ostrava-poruba/ | 236 | 11,9 | internet ostrava poruba (76); internet poruba (63); poda ostrava poruba (21) |
+| /internet-ostrava-vitkovice/ | 65 | 23,5 | internet vitkovice (33); internet vítkovice (15); internet kvítkovice (5) |
+| /tarify/ | 46 | 44,3 | internet ostrava (12); internet ostrava poruba (5); nejlevnější internet ostrava (5) |
+| /internet-slezska-ostrava/ | 25 | 12,5 | internet slezke (6); internet slezská ostrava (2); internet v ostravě (1) |
+| /poradna/ | 16 | 52,6 | internet ostrava (8); internet v ostravě (6) |
 
 ### 2.3 Stav indexace
 
@@ -76,7 +75,7 @@ Nalezeno **0 chyb** a 0 varovani.
 
 ### 3.4 Produkcni web
 
-Zkontrolovano 42 URL na https://internetostrava.cz, medianova odezva 38 ms.
+Zkontrolovano 42 URL na https://internetostrava.cz, medianova odezva 35 ms.
 
 Vsechny URL vraci 200 a canonical odpovida.
 
@@ -94,16 +93,15 @@ Vsechny URL vraci 200 a canonical odpovida.
 
 Serazeno podle ocekavaneho dopadu. Agent vrstvy B bere shora a dela **nejvyse tri** polozky za beh.
 
-1. Posilit obsah pro dotaz "poda ostrava" (pozice 9,8, 349 zobrazeni) na strance `/poda-internet-ostrava/`.
-2. Posilit obsah pro dotaz "poda internet" (pozice 6,1, 235 zobrazeni) na strance `/poda-internet-ostrava/`.
-3. Prohloubit `/internet-ostrava-poruba/` (pozice 11,4, 255 zobrazeni, 2049 slov) - rankuje na: internet ostrava poruba (83); internet poruba (70); poda ostrava poruba (27).
-4. Posilit obsah pro dotaz "internet ostrava" (pozice 16,9, 113 zobrazeni) na strance `/`.
-5. Prohloubit `/internet-ostrava-vitkovice/` (pozice 22,0, 77 zobrazeni, 1673 slov) - rankuje na: internet vitkovice (41); internet vítkovice (20); internet kvítkovice (4).
-6. Prepsat title a description na `/internet-ostrava-jih/` (30 zobrazeni, 0 kliku, pozice 9,0) - rankuje na: internet ostrava zábřeh (3); internet ostrava hrabůvka (2).
-7. Prepsat title a description na `/internet-hrabuvka/` (18 zobrazeni, 0 kliku, pozice 9,1) - rankuje na: internet ostrava hrabůvka (1).
-8. Prepsat title a description na `/poradna/dostupnost-optickeho-internetu-ostrava/` (18 zobrazeni, 0 kliku, pozice 5,4).
-9. Prohloubit `/tarify/` (pozice 40,7, 35 zobrazeni, 1037 slov) - rankuje na: internet ostrava (8); internet ostrava poruba (5); internet poruba (3).
-10. Prohloubit `/internet-slezska-ostrava/` (pozice 12,3, 22 zobrazeni, 1658 slov) - rankuje na: internet slezke (5); internet slezská ostrava (1); internet v ostravě (1).
+1. Posilit obsah pro dotaz "poda ostrava" (pozice 9,5, 431 zobrazeni) na strance `/poda-internet-ostrava/`.
+2. Posilit obsah pro dotaz "poda internet" (pozice 6,1, 312 zobrazeni) na strance `/poda-internet-ostrava/`.
+3. Posilit obsah pro dotaz "internet ostrava" (pozice 18,5, 114 zobrazeni) na strance `/`.
+4. Prohloubit `/internet-ostrava-poruba/` (pozice 11,9, 236 zobrazeni, 2179 slov) - rankuje na: internet ostrava poruba (76); internet poruba (63); poda ostrava poruba (21).
+5. Prohloubit `/internet-ostrava-vitkovice/` (pozice 23,5, 65 zobrazeni, 1803 slov) - rankuje na: internet vitkovice (33); internet vítkovice (15); internet kvítkovice (5).
+6. Prepsat title a description na `/internet-hrabuvka/` (24 zobrazeni, 0 kliku, pozice 8,7) - rankuje na: internet ostrava hrabůvka (2); poda ostrava hrabůvka (1).
+7. Prohloubit `/tarify/` (pozice 44,3, 46 zobrazeni, 1417 slov) - rankuje na: internet ostrava (12); internet ostrava poruba (5); nejlevnější internet ostrava (5).
+8. Prohloubit `/internet-slezska-ostrava/` (pozice 12,5, 25 zobrazeni, 1788 slov) - rankuje na: internet slezke (6); internet slezská ostrava (2); internet v ostravě (1).
+9. Prohloubit `/poradna/` (pozice 52,6, 16 zobrazeni, 726 slov) - rankuje na: internet ostrava (8); internet v ostravě (6).
 
 ## 6. Mimo repozitar (musi udelat majitel)
 
